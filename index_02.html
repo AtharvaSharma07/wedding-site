@@ -5,13 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#35121d">
-<title data-hi="अथर्व संग अदिति">Shubh Vivaah — Atharva & Aditi</title>
+<meta name="description" content="The wedding celebration of Atharva Sharma and Aditi Sharma, 14–15 February 2027, at Nirvana Banquets and Hotel, Akola.">
+<title>Shubh Vivaah — Atharva & Aditi</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* =========================================================
+   DESIGN SYSTEM
+========================================================= */
+
 :root {
   --maroon: #571d2a;
   --deep: #35121d;
@@ -21,6 +26,11 @@
   --muted: #75635b;
   --ink: #29251f;
   --line: #d9c69f;
+
+  --font-body: "DM Sans", sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-hindi-body: "Noto Sans Devanagari", sans-serif;
+  --font-hindi-display: "Noto Serif Devanagari", serif;
 }
 
 * {
@@ -36,43 +46,49 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--deep);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   overflow-x: hidden;
 }
 
 body.hindi {
-  font-family: "Noto Sans Devanagari", sans-serif;
-}
-
-body.hindi h1,
-body.hindi h2,
-body.hindi h3,
-body.hindi .day-title,
-body.hindi .names,
-body.hindi .hero-message {
-  font-family: "Noto Serif Devanagari", serif;
+  font-family: var(--font-hindi-body);
 }
 
 a {
   color: inherit;
 }
 
-/* NAVIGATION */
+button {
+  font: inherit;
+}
 
-nav {
+/* =========================================================
+   NAVIGATION AND LANGUAGE SWITCHER
+========================================================= */
+
+.top-bar {
   position: fixed;
-  z-index: 30;
+  z-index: 50;
   top: 15px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 28px);
+}
+
+/* Navigation pill */
+
+nav {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2.5vw, 25px);
-  padding: 13px 23px;
+  gap: clamp(14px, 2vw, 25px);
+  padding: 16px 28px;
   border: 1px solid rgba(255,255,255,.23);
   border-radius: 50px;
-  background: rgba(53,18,29,.82);
+  background: rgba(53,18,29,.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   white-space: nowrap;
@@ -83,7 +99,8 @@ nav a {
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: .1em;
-  font-size: 9px;
+  font-size: 10px;
+  font-weight: 500;
   transition: color .2s;
 }
 
@@ -91,31 +108,33 @@ nav a:hover {
   color: #e5c77f;
 }
 
+/* Language pill */
+
 .language-switch {
-  position: fixed;
-  z-index: 31;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 5px;
   border-radius: 40px;
-  background: rgba(53,18,29,.82);
-  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(53,18,29,.88);
+  border: 1px solid rgba(255,255,255,.23);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
 }
 
 .language-switch button {
   border: 0;
-  padding: 8px 18px;
+  padding: 10px 13px;
   border-radius: 30px;
   color: #f8ead3;
   background: transparent;
-  font: inherit;
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background .2s, color .2s;
 }
 
 .language-switch button.active {
@@ -124,7 +143,13 @@ nav a:hover {
   font-weight: 700;
 }
 
-/* GENERAL PANELS */
+body.hindi .language-switch button {
+  font-family: var(--font-hindi-body);
+}
+
+/* =========================================================
+   SHARED PANELS AND TYPOGRAPHY
+========================================================= */
 
 .panel {
   position: relative;
@@ -152,7 +177,8 @@ nav a:hover {
   display: block;
   text-transform: uppercase;
   letter-spacing: .2em;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   color: #9b713a;
 }
 
@@ -163,9 +189,9 @@ nav a:hover {
 }
 
 h2 {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: clamp(38px, 5vw, 62px);
-  line-height: 1.08;
+  line-height: 1.15;
   font-weight: 400;
   margin: 15px 0 20px;
 }
@@ -174,7 +200,43 @@ p {
   line-height: 1.85;
 }
 
-/* HERO */
+/* Hindi display typography */
+
+body.hindi h1,
+body.hindi h2,
+body.hindi h3,
+body.hindi .day-title,
+body.hindi .names,
+body.hindi .hero-message,
+body.hindi .hero-venue-name,
+body.hindi .venue-name {
+  font-family: var(--font-hindi-display);
+  letter-spacing: 0;
+}
+
+/* Hindi body typography */
+
+body.hindi p,
+body.hindi span,
+body.hindi strong,
+body.hindi time,
+body.hindi nav a,
+body.hindi .eyebrow,
+body.hindi .hero-kicker,
+body.hindi .hero-date,
+body.hindi .hero-address,
+body.hindi .hero-directions,
+body.hindi .event-row,
+body.hindi .venue-address,
+body.hindi .venue-code,
+body.hindi .button {
+  font-family: var(--font-hindi-body);
+  letter-spacing: 0;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
 
 .hero {
   min-height: 100svh;
@@ -220,7 +282,7 @@ p {
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(520px, 48vw);
+  width: min(560px, 50vw);
   margin-left: 8vw;
   margin-top: 16vh;
   text-align: left;
@@ -234,7 +296,8 @@ p {
 
 .hero-kicker {
   color: #f1dcae;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: .19em;
   line-height: 1.8;
   text-transform: uppercase;
@@ -242,60 +305,62 @@ p {
 }
 
 .hero h1 {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(48px, 6.3vw, 80px);
-  line-height: 1.02;
+  line-height: 1.12;
   letter-spacing: -.045em;
   margin: 0;
+  color: #fff8eb;
 }
 
-.hero h1 span {
+.hero h1 .ampersand {
   display: inline-block;
   color: #e4c77f;
   font-style: italic;
 }
 
 .hero-message {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(16px, 1.7vw, 20px);
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.7vw, 21px);
   font-style: italic;
   color: #f4e8d0;
   margin: 17px 0 22px;
+  line-height: 1.6;
 }
 
 .hero-details {
   margin-top: 1rem;
   text-align: left;
-  max-width: 400px;
+  max-width: 440px;
 }
 
 .hero-date {
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+  font-family: var(--font-body);
+  font-size: clamp(.9rem, 1.2vw, 1rem);
   font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.4;
-  margin: 0 0 0.55rem;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  margin: 0 0 .65rem;
 }
 
 .hero-venue-name {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
   font-weight: 600;
-  letter-spacing: 0.055em;
-  line-height: 1.3;
-  margin: 0 0 0.25rem;
+  letter-spacing: .055em;
+  line-height: 1.5;
+  margin: 0 0 .3rem;
 }
 
 .hero-address {
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+  font-family: var(--font-body);
+  font-size: clamp(.8rem, 1vw, .9rem);
   font-weight: 400;
-  letter-spacing: 0.025em;
-  line-height: 1.45;
+  letter-spacing: .025em;
+  line-height: 1.6;
   margin: 0;
-  opacity: 0.9;
+  opacity: .9;
 }
 
 .hero-directions {
@@ -307,7 +372,8 @@ p {
   border: 1px solid #e5c77f;
   color: #fff8eb;
   text-decoration: none;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: .15em;
   text-transform: uppercase;
   transition: background .25s, color .25s;
@@ -318,7 +384,9 @@ p {
   color: var(--deep);
 }
 
-/* WELCOME */
+/* =========================================================
+   WELCOME
+========================================================= */
 
 .welcome {
   background: var(--cream);
@@ -345,8 +413,13 @@ p {
   font-size: 20px;
 }
 
-.welcome-card::before { top: -14px; }
-.welcome-card::after { bottom: -14px; }
+.welcome-card::before {
+  top: -14px;
+}
+
+.welcome-card::after {
+  bottom: -14px;
+}
 
 .welcome-card p {
   color: var(--muted);
@@ -360,7 +433,9 @@ p {
   font-size: clamp(48px, 6vw, 70px);
 }
 
-/* STORY */
+/* =========================================================
+   STORY
+========================================================= */
 
 .story {
   background: #f2eadf;
@@ -391,7 +466,9 @@ p {
   color: var(--muted);
 }
 
-/* EVENTS */
+/* =========================================================
+   EVENTS
+========================================================= */
 
 .events {
   background: var(--maroon);
@@ -422,7 +499,7 @@ p {
 .day-title {
   text-align: center;
   color: #e5c77f;
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 24px;
   margin-bottom: 12px;
 }
@@ -446,7 +523,9 @@ p {
   white-space: nowrap;
 }
 
-/* GALLERY CAROUSEL */
+/* =========================================================
+   GALLERY CAROUSEL
+========================================================= */
 
 .gallery {
   background: #f3e8d8;
@@ -514,8 +593,13 @@ p {
   color: var(--deep);
 }
 
-.carousel-arrow.prev { left: -21px; }
-.carousel-arrow.next { right: -21px; }
+.carousel-arrow.prev {
+  left: -21px;
+}
+
+.carousel-arrow.next {
+  right: -21px;
+}
 
 .carousel-footer {
   display: flex;
@@ -554,7 +638,9 @@ p {
   letter-spacing: .12em;
 }
 
-/* VENUE */
+/* =========================================================
+   VENUE
+========================================================= */
 
 .venue {
   background: var(--cream);
@@ -567,7 +653,7 @@ p {
 }
 
 .venue-name {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 24px;
   color: var(--maroon);
   font-weight: 500;
@@ -604,7 +690,8 @@ p {
   text-decoration: none;
   padding: 13px 24px;
   text-transform: uppercase;
-  font-size: 9px;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: .16em;
   transition: background .2s;
 }
@@ -613,7 +700,9 @@ p {
   background: var(--deep);
 }
 
-/* CLOSING */
+/* =========================================================
+   CLOSING
+========================================================= */
 
 .closing {
   min-height: 100svh;
@@ -623,7 +712,7 @@ p {
 }
 
 .closing .names {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: clamp(42px, 7vw, 78px);
   font-style: italic;
   color: #e5c77f;
@@ -631,56 +720,130 @@ p {
 }
 
 .closing p {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .2em;
   text-transform: uppercase;
   color: #e5d4c6;
 }
 
-/* HINDI SPACING */
+/* =========================================================
+   HINDI TYPOGRAPHY ADJUSTMENTS
+   Keep the same visual hierarchy and perceived scale.
+========================================================= */
+
+body.hindi .hero h1 {
+  font-size: clamp(48px, 6.3vw, 80px);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+body.hindi .hero-message {
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.8;
+}
+
+body.hindi .hero-date {
+  font-size: clamp(.95rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+}
+
+body.hindi .hero-venue-name {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.7;
+}
+
+body.hindi .hero-address {
+  font-size: clamp(.85rem, 1vw, .95rem);
+  line-height: 1.9;
+}
+
+body.hindi .eyebrow {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+body.hindi .welcome-card p,
+body.hindi .story-copy p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+body.hindi .events .heading p,
+body.hindi .gallery .heading p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+body.hindi .event-row {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+body.hindi .venue-address {
+  font-size: 14px;
+  line-height: 2;
+}
+
+body.hindi .venue-code {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+body.hindi .closing p {
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 2;
+}
 
 body.hindi .hero-kicker,
-body.hindi .eyebrow,
-body.hindi .hero-date,
-body.hindi .hero-venue-name,
 body.hindi .hero-directions,
 body.hindi nav a {
   letter-spacing: .02em;
 }
 
-body.hindi .hero-address,
-body.hindi .venue-address {
-  line-height: 1.9;
-}
-
-body.hindi .hero-content {
-  max-width: 560px;
-}
-
-/* MOBILE */
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media (max-width: 700px) {
-
-  nav {
+  .top-bar {
     top: 10px;
-    width: calc(100% - 20px);
-    max-width: 460px;
-    gap: 0;
-    justify-content: space-around;
-    padding: 12px 9px;
-  }
-
-  nav a {
-    font-size: 8px;
-    letter-spacing: .03em;
+    width: calc(100% - 16px);
+    max-width: none;
+    gap: 5px;
   }
 
   .language-switch {
-    top: 57px;
+    padding: 4px;
   }
 
   .language-switch button {
-    padding: 7px 16px;
+    padding: 9px 9px;
+    font-size: 10px;
+  }
+
+  nav {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 17px;
+    padding: 14px 15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a {
+    flex: 0 0 auto;
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+
+  body.hindi nav a {
+    font-size: 9px;
   }
 
   .panel {
@@ -712,7 +875,7 @@ body.hindi .hero-content {
 
   .hero-content {
     width: 83%;
-    max-width: 370px;
+    max-width: 390px;
     margin-left: 7vw;
     margin-top: 17vh;
   }
@@ -723,16 +886,18 @@ body.hindi .hero-content {
   }
 
   .hero-kicker {
-    font-size: 9px;
+    font-size: 10px;
     margin-bottom: 13px;
   }
 
   .hero h1 {
     font-size: clamp(43px, 11.5vw, 65px);
+    line-height: 1.2;
   }
 
   .hero-message {
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.7;
     margin: 14px 0 17px;
   }
 
@@ -744,20 +909,53 @@ body.hindi .hero-content {
   .hero-date {
     font-size: 15px;
     letter-spacing: .07em;
+    line-height: 1.6;
   }
 
   .hero-venue-name {
-    font-size: 11px;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .hero-address {
-    font-size: 10px;
+    font-size: 12px;
+    line-height: 1.7;
   }
 
   .hero-directions {
     margin-top: 17px;
     padding: 11px 17px;
-    font-size: 9px;
+    font-size: 10px;
+  }
+
+  body.hindi .hero-content {
+    width: 86%;
+    max-width: 400px;
+  }
+
+  body.hindi .hero h1 {
+    font-size: clamp(43px, 11.5vw, 65px);
+    line-height: 1.45;
+  }
+
+  body.hindi .hero-message {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  body.hindi .hero-date {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  body.hindi .hero-venue-name {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  body.hindi .hero-address {
+    font-size: 13px;
+    line-height: 2;
   }
 
   .welcome-card {
@@ -766,6 +964,11 @@ body.hindi .hero-content {
 
   .welcome-card p {
     font-size: 12px;
+  }
+
+  body.hindi .welcome-card p {
+    font-size: 14px;
+    line-height: 2;
   }
 
   .story-layout {
@@ -789,12 +992,21 @@ body.hindi .hero-content {
     line-height: 1.7;
   }
 
+  body.hindi .story-copy p {
+    font-size: 14px;
+    line-height: 2;
+  }
+
   .events .heading {
     margin-bottom: 18px;
   }
 
   .events .heading p {
     font-size: 12px;
+  }
+
+  body.hindi .events .heading p {
+    font-size: 13px;
   }
 
   .day-card {
@@ -804,11 +1016,17 @@ body.hindi .hero-content {
 
   .day-title {
     font-size: 20px;
+    line-height: 1.7;
   }
 
   .event-row {
     font-size: 11px;
     padding: 9px 2px;
+  }
+
+  body.hindi .event-row {
+    font-size: 13px;
+    line-height: 1.8;
   }
 
   .gallery .heading {
@@ -830,8 +1048,13 @@ body.hindi .hero-content {
     font-size: 19px;
   }
 
-  .carousel-arrow.prev { left: -12px; }
-  .carousel-arrow.next { right: -12px; }
+  .carousel-arrow.prev {
+    left: -12px;
+  }
+
+  .carousel-arrow.next {
+    right: -12px;
+  }
 
   .carousel-footer {
     margin-top: 15px;
@@ -845,6 +1068,11 @@ body.hindi .hero-content {
     font-size: 11px;
   }
 
+  body.hindi .venue-address {
+    font-size: 13px;
+    line-height: 2;
+  }
+
   .map-frame {
     height: 165px;
     margin: 15px auto;
@@ -852,6 +1080,36 @@ body.hindi .hero-content {
 
   .closing .names {
     font-size: 48px;
+  }
+
+  body.hindi .closing .names {
+    font-size: 46px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 380px) {
+  .top-bar {
+    width: calc(100% - 12px);
+    gap: 4px;
+  }
+
+  .language-switch button {
+    padding: 8px 7px;
+    font-size: 9px;
+  }
+
+  nav {
+    gap: 13px;
+    padding: 13px 11px;
+  }
+
+  nav a {
+    font-size: 7px;
+  }
+
+  body.hindi nav a {
+    font-size: 8px;
   }
 }
 
@@ -879,30 +1137,39 @@ body.hindi .hero-content {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .carousel-track { transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .carousel-track {
+    transition: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<nav aria-label="Main navigation">
-  <a href="#welcome" data-en="Welcome" data-hi="स्वागत">Welcome</a>
-  <a href="#story" data-en="Our story" data-hi="हमारी कहानी">Our story</a>
-  <a href="#events" data-en="Ceremonies" data-hi="समारोह">Ceremonies</a>
-  <a href="#gallery" data-en="Gallery" data-hi="तस्वीरें">Gallery</a>
-  <a href="#venue" data-en="Venue" data-hi="स्थान">Venue</a>
-</nav>
+<!-- NAVIGATION AND LANGUAGE SWITCHER -->
 
-<!-- LANGUAGE SELECTOR -->
-<div class="language-switch" aria-label="Choose language">
-  <button type="button" class="active" data-lang="en" aria-pressed="true">English</button>
-  <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+<div class="top-bar">
+  
+
+  <nav aria-label="Main navigation">
+    <a href="#welcome" data-en="Welcome" data-hi="स्वागत">Welcome</a>
+    <a href="#story" data-en="Our story" data-hi="हमारी कहानी">Our story</a>
+    <a href="#events" data-en="Ceremonies" data-hi="समारोह">Ceremonies</a>
+    <a href="#gallery" data-en="Gallery" data-hi="तस्वीरें">Gallery</a>
+    <a href="#venue" data-en="Venue" data-hi="स्थान">Venue</a>
+  </nav>
+  <div class="language-switch" aria-label="Choose language">
+    <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="hi" aria-pressed="false">हि</button>
+  </div>
 </div>
 
 <!-- HERO -->
+
 <header class="panel hero" id="home">
 
   <div class="hero-bg">
@@ -919,7 +1186,11 @@ body.hindi .hero-content {
       With the blessings of our families
     </p>
 
-    <h1>Atharva <span>&</span> Aditi</h1>
+    <h1>
+      <span data-en="Atharva" data-hi="अथर्व">Atharva</span>
+      <span class="ampersand" aria-hidden="true">&amp;</span>
+      <span data-en="Aditi" data-hi="अदिति">Aditi</span>
+    </h1>
 
     <p class="hero-message"
        data-en="Request the pleasure of your company"
@@ -961,6 +1232,7 @@ body.hindi .hero-content {
 </header>
 
 <!-- WELCOME -->
+
 <section class="panel welcome" id="welcome">
   <div class="panel-inner">
     <div class="welcome-card">
@@ -999,6 +1271,7 @@ body.hindi .hero-content {
 </section>
 
 <!-- STORY -->
+
 <section class="panel story" id="story">
   <div class="panel-inner story-layout">
 
@@ -1044,6 +1317,7 @@ body.hindi .hero-content {
 </section>
 
 <!-- EVENTS -->
+
 <section class="panel events" id="events">
   <div class="panel-inner">
 
@@ -1082,7 +1356,7 @@ body.hindi .hero-content {
 
       <div class="event-row">
         <strong data-en="Haldi" data-hi="हल्दी">Haldi</strong>
-        <time>10:30 AM</time>
+        <time data-en="10:30 AM" data-hi="सुबह 10:30 बजे">10:30 AM</time>
       </div>
 
       <div class="event-row">
@@ -1091,7 +1365,7 @@ body.hindi .hero-content {
           data-hi="सगाई एवं संगीत">
           Engagement & Sangeet
         </strong>
-        <time>7:00 PM</time>
+        <time data-en="7:00 PM" data-hi="शाम 7:00 बजे">7:00 PM</time>
       </div>
 
     </div>
@@ -1106,17 +1380,17 @@ body.hindi .hero-content {
 
       <div class="event-row">
         <strong data-en="Var Nikasi" data-hi="वर निकासी">Var Nikasi</strong>
-        <time>10:00 AM</time>
+        <time data-en="10:00 AM" data-hi="सुबह 10:00 बजे">10:00 AM</time>
       </div>
 
       <div class="event-row">
         <strong data-en="Phere" data-hi="फेरे">Phere</strong>
-        <time>11:30 AM</time>
+        <time data-en="11:30 AM" data-hi="सुबह 11:30 बजे">11:30 AM</time>
       </div>
 
       <div class="event-row">
         <strong data-en="Reception" data-hi="स्वागत समारोह">Reception</strong>
-        <time>7:00 PM</time>
+        <time data-en="7:00 PM" data-hi="शाम 7:00 बजे">7:00 PM</time>
       </div>
 
     </div>
@@ -1124,6 +1398,7 @@ body.hindi .hero-content {
 </section>
 
 <!-- GALLERY CAROUSEL -->
+
 <section class="panel gallery" id="gallery">
   <div class="panel-inner">
 
@@ -1154,6 +1429,8 @@ body.hindi .hero-content {
       <button class="carousel-arrow prev"
               type="button"
               aria-label="Previous photograph"
+              data-en-label="Previous photograph"
+              data-hi-label="पिछली तस्वीर"
               id="prevPhoto">‹</button>
 
       <div class="carousel-window" id="carouselWindow">
@@ -1189,17 +1466,19 @@ body.hindi .hero-content {
       <button class="carousel-arrow next"
               type="button"
               aria-label="Next photograph"
+              data-en-label="Next photograph"
+              data-hi-label="अगली तस्वीर"
               id="nextPhoto">›</button>
 
       <div class="carousel-footer">
 
         <div class="carousel-dots" id="carouselDots">
-          <button class="carousel-dot active" aria-label="Show photograph 1"></button>
-          <button class="carousel-dot" aria-label="Show photograph 2"></button>
-          <button class="carousel-dot" aria-label="Show photograph 3"></button>
-          <button class="carousel-dot" aria-label="Show photograph 4"></button>
-          <button class="carousel-dot" aria-label="Show photograph 5"></button>
-          <button class="carousel-dot" aria-label="Show photograph 6"></button>
+          <button class="carousel-dot active" type="button" aria-label="Show photograph 1"></button>
+          <button class="carousel-dot" type="button" aria-label="Show photograph 2"></button>
+          <button class="carousel-dot" type="button" aria-label="Show photograph 3"></button>
+          <button class="carousel-dot" type="button" aria-label="Show photograph 4"></button>
+          <button class="carousel-dot" type="button" aria-label="Show photograph 5"></button>
+          <button class="carousel-dot" type="button" aria-label="Show photograph 6"></button>
         </div>
 
         <span class="carousel-count" id="carouselCount">01 / 06</span>
@@ -1211,6 +1490,7 @@ body.hindi .hero-content {
 </section>
 
 <!-- VENUE -->
+
 <section class="panel venue" id="venue">
   <div class="panel-inner">
 
@@ -1263,7 +1543,8 @@ body.hindi .hero-content {
       style="border:0;"
       allowfullscreen
       loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin">
+      referrerpolicy="strict-origin-when-cross-origin"
+      title="Map to Nirvana Banquets and Hotel">
     </iframe>
 
     <a
@@ -1280,12 +1561,17 @@ body.hindi .hero-content {
 </section>
 
 <!-- CLOSING -->
+
 <footer class="panel closing">
   <div class="panel-inner">
 
     <div class="ornament">✧ ❧ ✧</div>
 
-    <div class="names">Atharva & Aditi</div>
+    <div class="names"
+         data-en="Atharva & Aditi"
+         data-hi="अथर्व एवं अदिति">
+      Atharva & Aditi
+    </div>
 
     <p
       data-en="14 & 15 February 2027"
@@ -1305,26 +1591,47 @@ body.hindi .hero-content {
 </footer>
 
 <script>
-
-/* LANGUAGE SWITCHER */
+/* =========================================================
+   LANGUAGE SWITCHER
+========================================================= */
 
 const languageButtons = document.querySelectorAll("[data-lang]");
 
 function setLanguage(language) {
+  const isHindi = language === "hi";
+
   document.documentElement.lang = language;
-  document.body.classList.toggle("hindi", language === "hi");
+  document.body.classList.toggle("hindi", isHindi);
 
   document.querySelectorAll("[data-en][data-hi]").forEach(element => {
     element.textContent = element.dataset[language];
   });
 
+  /* Update accessible labels on carousel controls */
+  document.querySelectorAll("[data-en-label][data-hi-label]").forEach(element => {
+    element.setAttribute(
+      "aria-label",
+      element.dataset[language + "Label"]
+    );
+  });
+
+  /* Update gallery dot labels */
+  document.querySelectorAll(".carousel-dot").forEach((dot, index) => {
+    dot.setAttribute(
+      "aria-label",
+      isHindi
+        ? `तस्वीर ${index + 1} दिखाएं`
+        : `Show photograph ${index + 1}`
+    );
+  });
+
   languageButtons.forEach(button => {
     const active = button.dataset.lang === language;
     button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", active);
+    button.setAttribute("aria-pressed", String(active));
   });
 
-  document.title = language === "hi"
+  document.title = isHindi
     ? "शुभ विवाह — अथर्व एवं अदिति"
     : "Shubh Vivaah — Atharva & Aditi";
 }
@@ -1336,7 +1643,9 @@ languageButtons.forEach(button => {
 });
 
 
-/* PHOTO CAROUSEL */
+/* =========================================================
+   PHOTO CAROUSEL
+========================================================= */
 
 const track = document.getElementById("carouselTrack");
 const slides = document.querySelectorAll(".carousel-slide");
@@ -1376,7 +1685,10 @@ dots.forEach((dot, index) => {
   });
 });
 
-/* Touch swipe support */
+
+/* =========================================================
+   TOUCH SWIPE SUPPORT
+========================================================= */
 
 const carouselWindow = document.getElementById("carouselWindow");
 
@@ -1396,7 +1708,10 @@ carouselWindow.addEventListener("touchend", event => {
   }
 }, { passive: true });
 
-/* Keyboard support */
+
+/* =========================================================
+   KEYBOARD SUPPORT
+========================================================= */
 
 document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") {
@@ -1408,6 +1723,13 @@ document.addEventListener("keydown", event => {
   }
 });
 
+
+/* =========================================================
+   INITIAL STATE
+========================================================= */
+
+setLanguage("en");
+updateCarousel(0);
 </script>
 
 </body>
