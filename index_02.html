@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubh Vivaah — Atharva & Aditi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#571d2a;--deep:#35121d;--gold:#c6a15b;--cream:#fbf4e8;--muted:#75635b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--deep);font-family:"Hind",sans-serif}
+.hero{position:relative;min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff;background:var(--deep)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,8,15,.38),rgba(31,8,15,.28) 35%,rgba(31,8,15,.78))}
+.hero-content{position:relative;z-index:1;padding:45px 22px;max-width:900px}
+.mandala{font-size:36px;color:var(--gold);margin-bottom:16px}
+.hero-kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f1dcae}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(62px,11vw,120px);line-height:.85;margin:26px 0 18px}
+.hero h1 span{display:block;color:#e4c77f;font-style:italic;font-size:.72em;margin:13px 0}
+.hero-date{font-size:14px;letter-spacing:.18em;margin-top:30px}
+.hero-message{font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;color:#f4e8d0}
+.scroll-cue{position:absolute;z-index:2;bottom:27px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.scroll-cue:after{content:"";display:block;width:1px;height:32px;background:var(--gold);margin:11px auto}
+nav{position:sticky;top:0;z-index:5;background:var(--maroon);display:flex;justify-content:center;gap:clamp(18px,4vw,48px);padding:17px 12px}
+nav a{color:#f9edda;text-decoration:none;text-transform:uppercase;letter-spacing:.13em;font-size:10px}
+section{padding:88px 7vw}
+.section-inner{max-width:1100px;margin:auto}
+.heading{text-align:center;margin-bottom:48px}
+.ornament{color:var(--gold);font-size:28px;letter-spacing:10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#9b713a}
+h2{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,6vw,70px);font-weight:500;line-height:1;margin:15px 0}
+.heading p{max-width:680px;margin:18px auto 0;color:var(--muted);line-height:1.9;font-size:15px}
+.welcome{background:var(--cream);text-align:center}
+.welcome-card{max-width:850px;margin:auto;border:1px solid #d9c69f;padding:48px 7vw;position:relative}
+.welcome-card:before,.welcome-card:after{content:"✦";position:absolute;color:var(--gold);background:var(--cream);padding:0 12px;font-size:22px}
+.welcome-card:before{top:-15px;left:50%;transform:translateX(-50%)}
+.welcome-card:after{bottom:-15px;left:50%;transform:translateX(-50%)}
+.welcome-card p{line-height:2;color:var(--muted);font-size:16px}
+.story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.story img{width:100%;height:540px;object-fit:cover;border:8px solid #fff;outline:1px solid #d9c69f;outline-offset:4px}
+.story-copy p{color:var(--muted);line-height:2;font-size:15px}
+.events{background:var(--maroon);color:var(--cream)}
+.events .eyebrow{color:#e2c27d}
+.events .heading p{color:#e5d4c6}
+.day-card{max-width:900px;margin:25px auto;border:1px solid rgba(218,190,130,.55);padding:28px 36px}
+.day-title{text-align:center;color:#e5c77f;font-family:"Cormorant Garamond",serif;font-size:35px;margin-bottom:18px}
+.event-row{display:flex;justify-content:space-between;gap:20px;padding:14px 5px;border-top:1px solid rgba(218,190,130,.28);font-size:16px}
+.event-row time{color:#e5c77f;white-space:nowrap}
+.gallery{background:#f3e8d8}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery-grid img{width:100%;height:350px;object-fit:cover;border:5px solid white;box-shadow:0 8px 24px rgba(53,18,29,.1)}
+.venue{text-align:center;background:var(--cream)}
+.venue p{color:var(--muted);line-height:1.8}
+.map-frame{width:100%;max-width:900px;height:350px;border:0;margin:25px auto;display:block}
+.button{display:inline-block;background:var(--maroon);color:#fff;text-decoration:none;padding:15px 28px;text-transform:uppercase;font-size:11px;letter-spacing:.16em}
+footer{background:var(--deep);color:#f8ead3;text-align:center;padding:55px 20px}
+footer .names{font-family:"Cormorant Garamond",serif;font-size:44px;color:#e5c77f}
+footer p{font-size:11px;letter-spacing:.18em}
+@media(max-width:700px){
+nav{gap:14px;flex-wrap:wrap;padding:14px 8px}nav a{font-size:9px}
+section{padding:68px 6vw}
+.welcome-card{padding:38px 22px}
+.story{grid-template-columns:1fr;gap:35px}
+.story img{height:420px}
+.day-card{padding:22px 18px}
+.event-row{font-size:14px}
+.gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery-grid img{height:230px}
+.map-frame{height:290px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg"><img src="photos/hero/hero.jpg" alt="Atharva and Aditi"></div>
+  <div class="hero-content">
+    <div class="mandala">✥</div>
+    <p class="hero-kicker">With the blessings of our families</p>
+    <h1>Atharva <span>&</span> Aditi</h1>
+    <p class="hero-message">Request the pleasure of your company</p>
+    <p class="hero-date">14 & 15 February 2027</p>
+    <div class="mandala" style="margin-top:25px">❧</div>
+  </div>
+  <div class="scroll-cue">Scroll to discover</div>
+</header>
+
+<nav>
+  <a href="#welcome">Welcome</a>
+  <a href="#story">Our story</a>
+  <a href="#events">Ceremonies</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#venue">Venue</a>
+</nav>
+
+<section class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="ornament">✧ ❧ ✧</div>
+    <span class="eyebrow">A joyful new beginning</span>
+    <h2>Shubh Vivaah</h2>
+    <p>With immense joy and the love and blessings of our families, we invite you to join us as Atharva and Aditi begin their journey together.</p>
+    <p>Come celebrate the traditions, the laughter, the music and the moments that will become memories for a lifetime.</p>
+    <div class="ornament">✧ ❧ ✧</div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="section-inner story">
+    <img src="photos/hero/couple.jpg" alt="Atharva and Aditi">
+    <div class="story-copy">
+      <span class="eyebrow">A tale of togetherness</span>
+      <h2>Made for this moment</h2>
+      <p>Every journey has its own beautiful story. Ours has brought two families together and led us to a day we cannot wait to share with the people we love.</p>
+      <p>We are looking forward to celebrating this special beginning with you. Your presence and blessings will make our wedding even more meaningful.</p>
+      <div class="ornament">✧ ❧ ✧</div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="section-inner">
+    <div class="heading">
+      <div class="ornament">✥</div>
+      <span class="eyebrow">The wedding festivities</span>
+      <h2>Two Days of Celebration</h2>
+      <p>Mark your calendars and join us for every moment of the festivities.</p>
+    </div>
+    <div class="day-card">
+      <div class="day-title">Sunday · 14 February 2027</div>
+      <div class="event-row"><strong>Haldi</strong><time>10:30 AM</time></div>
+      <div class="event-row"><strong>Engagement & Sangeet</strong><time>7:00 PM</time></div>
+    </div>
+    <div class="day-card">
+      <div class="day-title">Monday · 15 February 2027</div>
+      <div class="event-row"><strong>Var Nikasi</strong><time>10:00 AM</time></div>
+      <div class="event-row"><strong>Phere</strong><time>11:30 AM</time></div>
+      <div class="event-row"><strong>Reception</strong><time>7:00 PM</time></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="heading">
+      <div class="ornament">✧</div>
+      <span class="eyebrow">Moments to cherish</span>
+      <h2>Our Memories</h2>
+      <p>A few glimpses of the journey that brought us here.</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="photos/us/photo-01.jpg" alt="Couple photograph one">
+      <img src="photos/us/photo-02.jpg" alt="Couple photograph two">
+      <img src="photos/us/photo-03.jpg" alt="Couple photograph three">
+      <img src="photos/us/photo-04.jpg" alt="Couple photograph four">
+      <img src="photos/us/photo-05.jpg" alt="Couple photograph five">
+      <img src="photos/us/photo-06.jpg" alt="Couple photograph six">
+    </div>
+  </div>
+</section>
+
+<section class="venue" id="venue">
+  <div class="section-inner">
+    <div class="ornament">✥</div>
+    <span class="eyebrow">Join us for the celebration</span>
+    <h2>The Venue</h2>
+    <p>We look forward to celebrating with you. Find your way to the festivities below.</p>
+    <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.3558922416037!2d76.96124417528772!3d20.695767899132285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd731ab09314265%3A0x299bed5d2c142ac1!2sNIRVANA%20BANQUETS%20AND%20HOTEL!5e0!3m2!1sen!2sin!4v1797579098383!5m2!1sen!2sin"
+  width="100%"
+  height="380"
+  style="border:0;"
+  allowfullscreen
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+    <a class="button" href="https://maps.app.goo.gl/S6f1e8AbsNS7WyPE9" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</section>
+
+<footer>
+  <div class="names">Atharva & Aditi</div>
+  <p>14 & 15 February 2027</p>
+  <div class="ornament">✧ ❧ ✧</div>
+</footer>
+
+</body>
+</html>
