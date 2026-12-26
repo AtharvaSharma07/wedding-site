@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,21 +9,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* =========================================================
-   DESIGN SYSTEM
-========================================================= */
-
 :root {
   --maroon: #571d2a;
   --deep: #35121d;
   --gold: #c6a15b;
   --cream: #fbf4e8;
-  --paper: #f8f6f1;
+  --paper: #f8f4eb;
+  --ink: #30251f;
   --muted: #75635b;
-  --ink: #29251f;
   --line: #d9c69f;
 
   --font-body: "DM Sans", sans-serif;
@@ -33,13 +28,11 @@
   --font-hindi-display: "Noto Serif Devanagari", serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
 }
 
 body {
@@ -50,65 +43,68 @@ body {
   overflow-x: hidden;
 }
 
-body.hindi {
-  font-family: var(--font-hindi-body);
-}
+body.hindi { font-family: var(--font-hindi-body); }
 
-a {
-  color: inherit;
-}
+a { color: inherit; }
+button { font: inherit; }
 
-button {
-  font: inherit;
-}
-
-/* =========================================================
-   NAVIGATION AND LANGUAGE SWITCHER
-========================================================= */
+/* NAVIGATION */
 
 .top-bar {
   position: fixed;
   z-index: 50;
-  top: 15px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: calc(100% - 28px);
-}
-
-/* Navigation pill */
-
-nav {
+  width: calc(100% - 28px);
+  max-width: 1100px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 2vw, 25px);
-  padding: 16px 28px;
+  gap: 9px;
+  direction: ltr;
+}
+
+nav {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 25px);
+  padding: 15px 23px;
   border: 1px solid rgba(255,255,255,.23);
   border-radius: 50px;
-  background: rgba(53,18,29,.88);
+  background: rgba(53,18,29,.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  direction: ltr;
 }
 
+nav::-webkit-scrollbar { display: none; }
+
 nav a {
+  flex: 0 0 auto;
   color: #fff7e9;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: .1em;
+  letter-spacing: .07em;
   font-size: 10px;
   font-weight: 500;
+  white-space: nowrap;
   transition: color .2s;
 }
 
-nav a:hover {
-  color: #e5c77f;
-}
+nav a:hover { color: #e5c77f; }
 
-/* Language pill */
+body.hindi nav a {
+  font-family: var(--font-hindi-body);
+  letter-spacing: 0;
+  font-size: 11px;
+}
 
 .language-switch {
   display: flex;
@@ -117,7 +113,7 @@ nav a:hover {
   gap: 3px;
   padding: 5px;
   border-radius: 40px;
-  background: rgba(53,18,29,.88);
+  background: rgba(53,18,29,.94);
   border: 1px solid rgba(255,255,255,.23);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -126,7 +122,7 @@ nav a:hover {
 
 .language-switch button {
   border: 0;
-  padding: 10px 13px;
+  padding: 9px 12px;
   border-radius: 30px;
   color: #f8ead3;
   background: transparent;
@@ -134,22 +130,14 @@ nav a:hover {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: background .2s, color .2s;
 }
 
 .language-switch button.active {
   background: var(--gold);
   color: var(--deep);
-  font-weight: 700;
 }
 
-body.hindi .language-switch button {
-  font-family: var(--font-hindi-body);
-}
-
-/* =========================================================
-   SHARED PANELS AND TYPOGRAPHY
-========================================================= */
+/* PAGE SYSTEM */
 
 .panel {
   position: relative;
@@ -158,11 +146,33 @@ body.hindi .language-switch button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 112px 7vw 48px;
+  padding: 112px 7vw 55px;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow: hidden;
-  box-shadow: 0 -16px 35px rgba(30,15,20,.13);
+  box-shadow: 0 -12px 30px rgba(30,15,20,.09);
+}
+
+.panel:not(.hero)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 13px;
+  border: 1px solid rgba(156,111,54,.58);
+  pointer-events: none;
+}
+
+.panel:not(.hero)::after {
+  content: "✥";
+  position: absolute;
+  z-index: 3;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 12px;
+  color: var(--gold);
+  background: var(--paper);
+  font-size: 17px;
+  pointer-events: none;
 }
 
 .panel-inner {
@@ -176,7 +186,7 @@ body.hindi .language-switch button {
 .eyebrow {
   display: block;
   text-transform: uppercase;
-  letter-spacing: .2em;
+  letter-spacing: .18em;
   font-size: 11px;
   font-weight: 600;
   color: #9b713a;
@@ -184,59 +194,45 @@ body.hindi .language-switch button {
 
 .ornament {
   color: var(--gold);
-  font-size: 24px;
-  letter-spacing: 8px;
+  font-size: 23px;
+  letter-spacing: 7px;
 }
 
 h2 {
   font-family: var(--font-display);
-  font-size: clamp(38px, 5vw, 62px);
-  line-height: 1.15;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.2;
   font-weight: 400;
   margin: 15px 0 20px;
 }
 
-p {
-  line-height: 1.85;
-}
-
-/* Hindi display typography */
+p { line-height: 1.85; }
 
 body.hindi h1,
 body.hindi h2,
 body.hindi h3,
 body.hindi .day-title,
 body.hindi .names,
-body.hindi .hero-message,
-body.hindi .hero-venue-name,
-body.hindi .venue-name {
+body.hindi .patrika-title,
+body.hindi .family-heading {
   font-family: var(--font-hindi-display);
   letter-spacing: 0;
 }
-
-/* Hindi body typography */
 
 body.hindi p,
 body.hindi span,
 body.hindi strong,
 body.hindi time,
-body.hindi nav a,
+body.hindi a,
+body.hindi button,
 body.hindi .eyebrow,
-body.hindi .hero-kicker,
-body.hindi .hero-date,
-body.hindi .hero-address,
-body.hindi .hero-directions,
 body.hindi .event-row,
 body.hindi .venue-address,
-body.hindi .venue-code,
-body.hindi .button {
-  font-family: var(--font-hindi-body);
+body.hindi .venue-code {
   letter-spacing: 0;
 }
 
-/* =========================================================
-   HERO
-========================================================= */
+/* HERO */
 
 .hero {
   min-height: 100svh;
@@ -265,18 +261,14 @@ body.hindi .button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      100deg,
-      rgba(31,8,15,.72) 0%,
-      rgba(31,8,15,.43) 43%,
-      rgba(31,8,15,.08) 100%
-    ),
-    linear-gradient(
-      180deg,
+    linear-gradient(100deg,
+      rgba(31,8,15,.72),
+      rgba(31,8,15,.42) 48%,
+      rgba(31,8,15,.08)),
+    linear-gradient(180deg,
       rgba(31,8,15,.12),
       transparent 65%,
-      rgba(31,8,15,.3)
-    );
+      rgba(31,8,15,.3));
 }
 
 .hero-content {
@@ -284,7 +276,7 @@ body.hindi .button {
   z-index: 2;
   width: min(520px, 48vw);
   margin-left: 7vw;
-  margin-top: 8vh;
+  margin-top: 11vh;
   text-align: left;
 }
 
@@ -298,7 +290,7 @@ body.hindi .button {
   color: #f1dcae;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .16em;
+  letter-spacing: .14em;
   line-height: 1.7;
   text-transform: uppercase;
   margin: 0 0 13px;
@@ -308,7 +300,7 @@ body.hindi .button {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(42px, 5.6vw, 72px);
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -.04em;
   margin: 0;
   color: #fff8eb;
@@ -326,7 +318,7 @@ body.hindi .button {
   font-style: italic;
   color: #f4e8d0;
   margin: 14px 0 18px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .hero-details {
@@ -336,29 +328,24 @@ body.hindi .button {
 }
 
 .hero-date {
-  font-family: var(--font-body);
-  font-size: clamp(.85rem, 1.1vw, .95rem);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: .08em;
-  line-height: 1.45;
+  letter-spacing: .06em;
+  line-height: 1.6;
   margin: 0 0 .5rem;
 }
 
 .hero-venue-name {
   font-family: var(--font-display);
-  font-size: clamp(.95rem, 1.5vw, 1.15rem);
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: .04em;
-  line-height: 1.45;
+  line-height: 1.5;
   margin: 0 0 .25rem;
 }
 
 .hero-address {
-  font-family: var(--font-body);
-  font-size: clamp(.78rem, .95vw, .86rem);
-  font-weight: 400;
-  letter-spacing: .02em;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.6;
   margin: 0;
   opacity: .9;
 }
@@ -374,110 +361,259 @@ body.hindi .button {
   text-decoration: none;
   font-size: 10px;
   font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* PATRIKA */
+
+.patrika {
+  background:
+    radial-gradient(ellipse at top, rgba(230,205,155,.22), transparent 55%),
+    #f8f0df;
+  text-align: center;
+  color: #54202a;
+}
+
+.patrika::after {
+  background: #f8f0df !important;
+}
+
+.patrika .panel-inner {
+  max-width: 1050px;
+}
+
+.patrika-paper {
+  position: relative;
+  padding: clamp(25px, 4vw, 48px);
+  border: 1px solid #b58a4c;
+  outline: 1px solid rgba(181,138,76,.35);
+  outline-offset: 5px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 38px,
+      rgba(181,138,76,.035) 39px
+    );
+}
+
+.patrika-top { margin-bottom: 18px; }
+
+.patrika-invocation {
+  font-family: var(--font-hindi-display);
+  font-size: clamp(17px, 2vw, 23px);
+  line-height: 1.8;
+  color: #7a292b;
+  margin: 0 auto 12px;
+}
+
+.patrika-symbol {
+  font-size: 31px;
+  color: #a87a37;
+  margin: 6px 0;
+}
+
+.patrika-subtitle {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #99713c;
+  margin: 0;
+}
+
+.patrika-title {
+  font-family: var(--font-display);
+  font-size: clamp(37px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #781e2b;
+  margin: 7px 0 12px;
+}
+
+.patrika-intro {
+  max-width: 680px;
+  margin: 0 auto 25px;
+  color: #6d4b3b;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.couple-columns {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0 22px;
+}
+
+.person-block { padding: 12px 8px; }
+
+.person-label {
+  color: #9a713c;
+  font-size: 11px;
   letter-spacing: .13em;
   text-transform: uppercase;
-  transition: background .25s, color .25s;
+  margin-bottom: 9px;
 }
 
-.hero-directions:hover {
-  background: #e5c77f;
-  color: var(--deep);
+.person-name {
+  color: #761f2a;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3.5vw, 43px);
+  line-height: 1.35;
+  margin: 0 0 8px;
+  font-weight: 500;
 }
 
-/* =========================================================
-   WELCOME
-========================================================= */
+.person-detail {
+  font-size: 13px;
+  color: #60463b;
+  line-height: 1.9;
+  margin: 0;
+}
 
-.welcome {
-  background: var(--cream);
+.couple-divider {
+  color: #b58a4c;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-style: italic;
+}
+
+.patrika-flourish {
+  color: #b58a4c;
+  font-size: 21px;
+  letter-spacing: 8px;
+  margin: 15px 0;
+}
+
+.family-intro {
+  color: #6d4b3b;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+.family-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 17px;
+  text-align: center;
+  margin: 15px auto;
+  max-width: 850px;
+}
+
+.family-block {
+  padding: 15px 18px;
+  border-top: 1px solid rgba(181,138,76,.55);
+  border-bottom: 1px solid rgba(181,138,76,.55);
+}
+
+.family-heading {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: #781e2b;
+  margin: 0 0 12px;
+}
+
+.family-block p {
+  color: #60463b;
+  font-size: 13px;
+  line-height: 2;
+  margin: 3px 0;
+}
+
+.patrika-invitation {
+  color: #6d4b3b;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 720px;
+  margin: 23px auto 0;
+}
+
+.patrika-date {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 28px;
+  border: 1px solid #9f7139;
+  color: #781e2b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.patrika-transition {
+  color: #781e2b;
+  font-family: var(--font-hindi-display);
+  font-size: 17px;
+  line-height: 2;
+  margin: 22px auto 0;
+}
+
+/* DAY ONE — HALDI AND SANGEET */
+
+.events {
   text-align: center;
 }
 
-.welcome-card {
-  max-width: 790px;
-  margin: auto;
-  padding: 45px 7vw;
-  border: 1px solid var(--line);
-  position: relative;
+.day-one {
+  background:
+    radial-gradient(ellipse at top, rgba(255,255,255,.55), transparent 55%),
+    #f2dfb7;
+  color: #542b18;
 }
 
-.welcome-card::before,
-.welcome-card::after {
-  content: "✦";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--cream);
-  color: var(--gold);
-  padding: 0 12px;
-  font-size: 20px;
+.day-one::after { background: #f2dfb7 !important; }
+
+.day-one .eyebrow { color: #95652b; }
+
+.day-one .heading p {
+  color: #73543a;
+  font-size: 13px;
 }
 
-.welcome-card::before {
-  top: -14px;
+.day-one .day-title { color: #8a5120; }
+
+.day-one .day-card {
+  border-color: rgba(145,95,35,.5);
 }
 
-.welcome-card::after {
-  bottom: -14px;
+.day-one .event-row {
+  border-top-color: rgba(145,95,35,.25);
 }
 
-.welcome-card p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 590px;
-  margin: 17px auto;
-}
+.day-one .event-row time { color: #8a5120; }
 
-.welcome-card h2 {
-  color: var(--maroon);
-  font-size: clamp(48px, 6vw, 70px);
-}
+.day-one .ornament { color: #a87530; }
 
-/* =========================================================
-   STORY
-========================================================= */
+/* DAY TWO — WEDDING AND RECEPTION */
 
-.story {
-  background: #f2eadf;
-}
-
-.story-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6vw;
-  align-items: center;
-}
-
-.story-image {
-  height: min(65svh, 550px);
-  width: 100%;
-  object-fit: cover;
-  border: 7px solid white;
-  outline: 1px solid var(--line);
-  outline-offset: 4px;
-}
-
-.story-copy {
-  max-width: 470px;
-}
-
-.story-copy p {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-/* =========================================================
-   EVENTS
-========================================================= */
-
-.events {
-  background: var(--maroon);
+.day-two {
+  background:
+    radial-gradient(ellipse at top, rgba(133,58,58,.35), transparent 55%),
+    #35121d;
   color: var(--cream);
 }
 
-.events .eyebrow {
-  color: #e2c27d;
+.day-two::after { background: #35121d !important; }
+
+.day-two .eyebrow { color: #e2c27d; }
+
+.day-two .heading p { color: #e5d4c6; }
+
+.day-two .day-title { color: #e5c77f; }
+
+.day-two .day-card {
+  border-color: rgba(218,190,130,.55);
 }
+
+.day-two .event-row {
+  border-top-color: rgba(218,190,130,.28);
+}
+
+.day-two .event-row time { color: #e5c77f; }
+
+/* SHARED EVENT ELEMENTS */
 
 .events .heading {
   text-align: center;
@@ -485,22 +621,21 @@ body.hindi .button {
 }
 
 .events .heading p {
-  color: #e5d4c6;
   font-size: 13px;
+  line-height: 1.9;
 }
 
 .day-card {
   max-width: 790px;
   margin: 15px auto;
-  padding: 19px 30px;
-  border: 1px solid rgba(218,190,130,.55);
+  padding: 22px 30px;
+  border: 1px solid;
 }
 
 .day-title {
   text-align: center;
-  color: #e5c77f;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 23px;
   margin-bottom: 12px;
 }
 
@@ -508,33 +643,79 @@ body.hindi .button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  padding: 11px 5px;
-  border-top: 1px solid rgba(218,190,130,.28);
+  gap: 15px;
+  padding: 13px 5px;
+  border-top: 1px solid;
   font-size: 13px;
 }
 
-.event-row strong {
+.event-row strong { font-weight: 500; }
+.event-row time { white-space: nowrap; }
+
+/* VENUE */
+
+.venue {
+  background: var(--cream);
+  text-align: center;
+}
+
+.venue-details {
+  margin: 20px auto 0;
+  max-width: 650px;
+}
+
+.venue-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--maroon);
   font-weight: 500;
+  margin: 12px 0 6px;
 }
 
-.event-row time {
-  color: #e5c77f;
-  white-space: nowrap;
+.venue-address {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
 }
 
-/* =========================================================
-   GALLERY CAROUSEL
-========================================================= */
+.venue-code {
+  font-size: 11px;
+  color: #9b713a;
+  margin: 5px 0 0;
+}
+
+.map-frame {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  height: clamp(165px, 26vh, 235px);
+  border: 0;
+  margin: 19px auto;
+}
+
+.button {
+  display: inline-block;
+  background: var(--maroon);
+  color: white;
+  text-decoration: none;
+  padding: 13px 24px;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+/* GALLERY */
 
 .gallery {
   background: #f3e8d8;
   text-align: center;
 }
 
-.gallery .heading {
-  margin-bottom: 22px;
-}
+.gallery::after { background: #f3e8d8 !important; }
+
+.gallery .heading { margin-bottom: 22px; }
 
 .gallery .heading p {
   color: var(--muted);
@@ -579,27 +760,16 @@ body.hindi .button {
   height: 42px;
   border: 1px solid rgba(255,255,255,.8);
   border-radius: 50%;
-  background: rgba(53,18,29,.78);
+  background: rgba(53,18,29,.85);
   color: white;
   font-size: 22px;
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: background .2s;
 }
 
-.carousel-arrow:hover {
-  background: var(--gold);
-  color: var(--deep);
-}
-
-.carousel-arrow.prev {
-  left: -21px;
-}
-
-.carousel-arrow.next {
-  right: -21px;
-}
+.carousel-arrow.prev { left: -21px; }
+.carousel-arrow.next { right: -21px; }
 
 .carousel-footer {
   display: flex;
@@ -623,7 +793,6 @@ body.hindi .button {
   border-radius: 50%;
   background: #c9b9a4;
   cursor: pointer;
-  transition: all .2s;
 }
 
 .carousel-dot.active {
@@ -638,71 +807,7 @@ body.hindi .button {
   letter-spacing: .12em;
 }
 
-/* =========================================================
-   VENUE
-========================================================= */
-
-.venue {
-  background: var(--cream);
-  text-align: center;
-}
-
-.venue-details {
-  margin: 20px auto 0;
-  max-width: 650px;
-}
-
-.venue-name {
-  font-family: var(--font-display);
-  font-size: 24px;
-  color: var(--maroon);
-  font-weight: 500;
-  margin: 12px 0 6px;
-}
-
-.venue-address {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 0;
-}
-
-.venue-code {
-  font-size: 11px;
-  color: #9b713a;
-  letter-spacing: .08em;
-  margin: 5px 0 0;
-}
-
-.map-frame {
-  display: block;
-  width: 100%;
-  max-width: 820px;
-  height: clamp(165px, 26vh, 235px);
-  border: 0;
-  margin: 19px auto;
-}
-
-.button {
-  display: inline-block;
-  background: var(--maroon);
-  color: white;
-  text-decoration: none;
-  padding: 13px 24px;
-  text-transform: uppercase;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .16em;
-  transition: background .2s;
-}
-
-.button:hover {
-  background: var(--deep);
-}
-
-/* =========================================================
-   CLOSING
-========================================================= */
+/* CLOSING */
 
 .closing {
   min-height: 100svh;
@@ -710,6 +815,9 @@ body.hindi .button {
   background: var(--deep);
   color: var(--cream);
 }
+
+.closing::before { border-color: rgba(229,199,127,.5) !important; }
+.closing::after { background: var(--deep) !important; }
 
 .closing .names {
   font-family: var(--font-display);
@@ -721,57 +829,58 @@ body.hindi .button {
 
 .closing p {
   font-size: 11px;
-  letter-spacing: .2em;
+  letter-spacing: .15em;
   text-transform: uppercase;
   color: #e5d4c6;
 }
 
-/* =========================================================
-   HINDI TYPOGRAPHY ADJUSTMENTS
-   Keep the same visual hierarchy and perceived scale.
-========================================================= */
+/* HINDI TYPE */
 
 body.hindi .hero h1 {
-  font-size: clamp(48px, 6.3vw, 80px);
-  line-height: 1.3;
-  letter-spacing: 0;
+  font-size: clamp(43px, 6vw, 72px);
+  line-height: 1.35;
 }
 
 body.hindi .hero-message {
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-size: 17px;
   line-height: 1.8;
 }
 
-body.hindi .hero-date {
-  font-size: clamp(.95rem, 1.2vw, 1.05rem);
-  line-height: 1.7;
-}
-
+body.hindi .hero-date,
 body.hindi .hero-venue-name {
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-size: 15px;
   line-height: 1.7;
 }
 
 body.hindi .hero-address {
-  font-size: clamp(.85rem, 1vw, .95rem);
-  line-height: 1.9;
-}
-
-body.hindi .eyebrow {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
-body.hindi .welcome-card p,
-body.hindi .story-copy p {
-  font-size: 15px;
+body.hindi .patrika-intro,
+body.hindi .family-intro,
+body.hindi .patrika-invitation {
+  font-size: 14px;
   line-height: 2;
 }
+
+body.hindi .person-name {
+  font-size: clamp(25px, 3vw, 37px);
+  line-height: 1.6;
+}
+
+body.hindi .person-detail,
+body.hindi .family-block p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+body.hindi .family-heading { font-size: 21px; }
 
 body.hindi .events .heading p,
 body.hindi .gallery .heading p {
   font-size: 14px;
-  line-height: 2;
+  line-height: 1.9;
 }
 
 body.hindi .event-row {
@@ -784,293 +893,224 @@ body.hindi .venue-address {
   line-height: 2;
 }
 
-body.hindi .venue-code {
-  font-size: 12px;
-  line-height: 1.8;
-}
-
 body.hindi .closing p {
   font-size: 12px;
   letter-spacing: 0;
   line-height: 2;
 }
 
-body.hindi .hero-kicker,
-body.hindi .hero-directions,
-body.hindi nav a {
-  letter-spacing: .02em;
-}
-
-/* =========================================================
-   MOBILE
-========================================================= */
+/* MOBILE */
 
 @media (max-width: 700px) {
+  html { scroll-snap-type: y proximity; }
+
   .top-bar {
-    top: 10px;
-    width: calc(100% - 16px);
+    top: 9px;
+    width: calc(100% - 14px);
     max-width: none;
     gap: 5px;
   }
 
-  .language-switch {
-    padding: 4px;
-  }
-
-  .language-switch button {
-    padding: 9px 9px;
-    font-size: 10px;
-  }
-
   nav {
-    flex: 1;
+    flex: 1 1 auto;
+    width: auto;
     min-width: 0;
-    justify-content: flex-start;
-    gap: 17px;
-    padding: 14px 15px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav::-webkit-scrollbar {
-    display: none;
+    justify-content: center;
+    gap: 11px;
+    padding: 12px 10px;
   }
 
   nav a {
-    flex: 0 0 auto;
     font-size: 8px;
-    letter-spacing: .04em;
+    letter-spacing: .01em;
   }
 
   body.hindi nav a {
-    font-size: 9px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .language-switch { padding: 3px; }
+
+  .language-switch button {
+    padding: 8px 8px;
+    font-size: 10px;
   }
 
   .panel {
-    padding: 106px 7vw 78px;
+    padding: 95px 7vw 55px;
+    min-height: 100svh;
   }
 
-  .hero {
-    padding: 0;
-  }
+  .panel:not(.hero)::before { inset: 9px; }
 
-  .hero-bg img {
-    object-position: center;
-  }
-
-  .hero::after {
-    background:
-      linear-gradient(
-        105deg,
-        rgba(31,8,15,.7),
-        rgba(31,8,15,.24) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(31,8,15,.12),
-        transparent 65%,
-        rgba(31,8,15,.4)
-      );
-  }
+  .hero { padding: 0; }
 
   .hero-content {
-    width: 83%;
+    width: 84%;
     max-width: 390px;
     margin-left: 7vw;
-    margin-top: 8vh;
+    margin-top: 11vh;
   }
 
-  .hero-ornament {
-    font-size: 20px;
-    margin-bottom: 9px;
-  }
+  .hero-ornament { font-size: 18px; }
 
   .hero-kicker {
-    font-size: 10px;
-    margin-bottom: 13px;
+    font-size: 9px;
+    margin-bottom: 10px;
   }
 
   .hero h1 {
-    font-size: clamp(43px, 11.5vw, 65px);
+    font-size: clamp(37px, 10vw, 53px);
     line-height: 1.2;
   }
 
   .hero-message {
-    font-size: 17px;
-    line-height: 1.7;
-    margin: 14px 0 17px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 12px 0;
   }
 
   .hero-details {
-    margin-top: 18px;
-    padding-left: 13px;
+    margin-top: 12px;
+    padding-left: 8px;
   }
 
-  .hero-date {
-    font-size: 15px;
-    letter-spacing: .07em;
-    line-height: 1.6;
-  }
-
-  .hero-venue-name {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .hero-address {
-    font-size: 12px;
-    line-height: 1.7;
-  }
+  .hero-date { font-size: 13px; }
+  .hero-venue-name { font-size: 13px; }
+  .hero-address { font-size: 11px; }
 
   .hero-directions {
-    margin-top: 17px;
-    padding: 11px 17px;
-    font-size: 10px;
+    margin-top: 13px;
+    padding: 10px 14px;
+    font-size: 9px;
   }
 
   body.hindi .hero-content {
     width: 86%;
-    max-width: 400px;
+    margin-top: 10vh;
   }
 
   body.hindi .hero h1 {
-    font-size: clamp(43px, 11.5vw, 65px);
-    line-height: 1.45;
+    font-size: clamp(36px, 10vw, 53px);
+    line-height: 1.4;
   }
 
   body.hindi .hero-message {
-    font-size: 17px;
-    line-height: 1.9;
-  }
-
-  body.hindi .hero-date {
-    font-size: 16px;
-    line-height: 1.8;
-  }
-
-  body.hindi .hero-venue-name {
     font-size: 15px;
-    line-height: 1.8;
-  }
-
-  body.hindi .hero-address {
-    font-size: 13px;
-    line-height: 2;
-  }
-
-  .welcome-card {
-    padding: 34px 23px;
-  }
-
-  .welcome-card p {
-    font-size: 12px;
-  }
-
-  body.hindi .welcome-card p {
-    font-size: 14px;
-    line-height: 2;
-  }
-
-  .story-layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .story-image {
-    height: 34svh;
-    min-height: 180px;
-    max-height: 285px;
-  }
-
-  .story-copy h2 {
-    margin: 10px 0;
-    font-size: 37px;
-  }
-
-  .story-copy p {
-    font-size: 12px;
     line-height: 1.7;
   }
 
-  body.hindi .story-copy p {
-    font-size: 14px;
-    line-height: 2;
-  }
-
-  .events .heading {
-    margin-bottom: 18px;
-  }
-
-  .events .heading p {
-    font-size: 12px;
-  }
-
-  body.hindi .events .heading p {
+  body.hindi .hero-date,
+  body.hindi .hero-venue-name {
     font-size: 13px;
+    line-height: 1.6;
   }
+
+  body.hindi .hero-address {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .patrika { padding: 88px 6vw 45px; }
+
+  .patrika-paper {
+    padding: 22px 14px;
+    outline-offset: 3px;
+  }
+
+  .patrika-invocation {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .patrika-title { font-size: 36px; }
+
+  .patrika-intro,
+  .patrika-invitation {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .couple-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin: 18px 0;
+  }
+
+  .couple-divider { display: none; }
+
+  .person-block { padding: 10px 3px; }
+
+  .person-label {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .person-name {
+    font-size: clamp(20px, 5.5vw, 29px);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .person-detail {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .family-columns {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .family-block { padding: 12px 8px; }
+
+  .family-heading { font-size: 18px; }
+
+  .family-block p {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .patrika-date {
+    font-size: 12px;
+    padding: 10px 15px;
+  }
+
+  .patrika-transition {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .events .heading { margin-bottom: 18px; }
+  .events .heading p { font-size: 12px; }
 
   .day-card {
-    padding: 16px 13px;
+    padding: 15px 12px;
     margin: 12px auto;
   }
 
   .day-title {
-    font-size: 20px;
+    font-size: 19px;
     line-height: 1.7;
   }
 
   .event-row {
     font-size: 11px;
-    padding: 9px 2px;
+    padding: 10px 2px;
   }
 
   body.hindi .event-row {
-    font-size: 13px;
-    line-height: 1.8;
+    font-size: 12px;
+    line-height: 1.7;
   }
 
-  .gallery .heading {
-    margin-bottom: 17px;
-  }
-
-  .carousel-slide {
-    height: 42svh;
-    max-height: 350px;
-  }
-
-  .carousel-window {
-    border-width: 4px;
-  }
-
-  .carousel-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 19px;
-  }
-
-  .carousel-arrow.prev {
-    left: -12px;
-  }
-
-  .carousel-arrow.next {
-    right: -12px;
-  }
-
-  .carousel-footer {
-    margin-top: 15px;
-  }
-
-  .venue-name {
-    font-size: 20px;
-  }
-
-  .venue-address {
-    font-size: 11px;
-  }
+  .venue-name { font-size: 20px; }
+  .venue-address { font-size: 11px; }
 
   body.hindi .venue-address {
-    font-size: 13px;
-    line-height: 2;
+    font-size: 12px;
+    line-height: 1.9;
   }
 
   .map-frame {
@@ -1078,90 +1118,76 @@ body.hindi nav a {
     margin: 15px auto;
   }
 
-  .closing .names {
-    font-size: 48px;
+  .gallery .heading { margin-bottom: 17px; }
+
+  .carousel-slide {
+    height: 42svh;
+    max-height: 350px;
   }
 
+  .carousel-window { border-width: 4px; }
+
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+  }
+
+  .carousel-arrow.prev { left: -12px; }
+  .carousel-arrow.next { right: -12px; }
+
+  .carousel-footer { margin-top: 15px; }
+
+  .closing .names { font-size: 46px; }
+
   body.hindi .closing .names {
-    font-size: 46px;
+    font-size: 39px;
     line-height: 1.7;
   }
 }
 
 @media (max-width: 380px) {
   .top-bar {
-    width: calc(100% - 12px);
+    width: calc(100% - 10px);
     gap: 4px;
   }
 
+  nav {
+    gap: 8px;
+    padding: 11px 7px;
+  }
+
+  nav a { font-size: 7px; }
+  body.hindi nav a { font-size: 9px; }
+
   .language-switch button {
-    padding: 8px 7px;
+    padding: 7px 6px;
     font-size: 9px;
   }
 
-  nav {
-    gap: 13px;
-    padding: 13px 11px;
-  }
-
-  nav a {
-    font-size: 7px;
-  }
-
-  body.hindi nav a {
-    font-size: 8px;
-  }
-}
-
-@media (max-height: 700px) and (min-width: 701px) {
-  .hero-content {
-    margin-top: 13vh;
-  }
-
-  .panel {
-    padding-top: 95px;
-    padding-bottom: 30px;
-  }
-
-  .story-image {
-    height: 55svh;
-  }
-
-  .carousel-slide {
-    height: 40svh;
-  }
-
-  .map-frame {
-    height: 155px;
-  }
+  .patrika-paper { padding: 19px 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .carousel-track {
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .carousel-track { transition: none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION AND LANGUAGE SWITCHER -->
+<!-- NAVIGATION -->
 
 <div class="top-bar">
-  
-
   <nav aria-label="Main navigation">
-    <a href="#welcome" data-en="Welcome" data-hi="स्वागत">Welcome</a>
-    <a href="#story" data-en="Our story" data-hi="हमारी कहानी">Our story</a>
-    <a href="#events" data-en="Ceremonies" data-hi="समारोह">Ceremonies</a>
-    <a href="#gallery" data-en="Gallery" data-hi="तस्वीरें">Gallery</a>
+    <a href="#patrika" data-en="Patrika" data-hi="पत्रिका">Patrika</a>
+    <a href="#day-one" data-en="14 February" data-hi="14 फरवरी">14 February</a>
+    <a href="#day-two" data-en="15 February" data-hi="15 फरवरी">15 February</a>
     <a href="#venue" data-en="Venue" data-hi="स्थान">Venue</a>
+    <a href="#gallery" data-en="Gallery" data-hi="तस्वीरें">Gallery</a>
   </nav>
+
   <div class="language-switch" aria-label="Choose language">
     <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="hi" aria-pressed="false">हि</button>
@@ -1171,13 +1197,11 @@ body.hindi nav a {
 <!-- HERO -->
 
 <header class="panel hero" id="home">
-
   <div class="hero-bg">
     <img src="photos/hero/hero.jpg" alt="Atharva and Aditi">
   </div>
 
   <div class="hero-content">
-
     <div class="hero-ornament">✥</div>
 
     <p class="hero-kicker"
@@ -1199,7 +1223,6 @@ body.hindi nav a {
     </p>
 
     <div class="hero-details">
-
       <p class="hero-date"
          data-en="14 & 15 February 2027"
          data-hi="14 एवं 15 फरवरी 2027">
@@ -1217,137 +1240,180 @@ body.hindi nav a {
          data-hi="खामगांव रोड, अकोला, महाराष्ट्र 444302">
         Khamgaon Road, Akola, Maharashtra 444302
       </p>
-
     </div>
 
     <a class="hero-directions"
        href="https://maps.app.goo.gl/S6f1e8AbsNS7WyPE9"
-       target="_blank"
-       rel="noopener">
+       target="_blank" rel="noopener">
       <span data-en="Get directions" data-hi="रास्ता देखें">Get directions</span>
       <span aria-hidden="true">↗</span>
     </a>
-
   </div>
 </header>
 
-<!-- WELCOME -->
+<!-- WEDDING PATRIKA — GROOM'S SIDE -->
 
-<section class="panel welcome" id="welcome">
+<section class="panel patrika" id="patrika">
   <div class="panel-inner">
-    <div class="welcome-card">
+    <div class="patrika-paper">
 
-      <div class="ornament">✧ ❧ ✧</div>
+      <div class="patrika-top">
+        <div class="patrika-symbol">॥ श्री गणेशाय नमः ॥</div>
 
-      <span class="eyebrow"
-            data-en="A joyful new beginning"
-            data-hi="एक नई और मंगलमय शुरुआत">
-        A joyful new beginning
-      </span>
+        <p class="patrika-invocation"
+           data-en="With the blessings of the Almighty and our elders"
+           data-hi="परमपिता परमेश्वर एवं पूजनीय बड़ों के आशीर्वाद से">
+          With the blessings of the Almighty and our elders
+        </p>
+      </div>
 
-      <h2 data-en="Shubh Vivaah" data-hi="शुभ विवाह">
-        Shubh Vivaah
-      </h2>
+      
 
-      <p
-        data-en="With immense joy and the love and blessings of our families, we invite you to join us as Atharva and Aditi begin their journey together."
-        data-hi="अपने परिवारों के स्नेह और आशीर्वाद के साथ, हम आपको आमंत्रित करते हैं कि आप अथर्व और अदिति के जीवन के इस नए सफ़र की शुरुआत के साक्षी बनें।">
-        With immense joy and the love and blessings of our families,
-        we invite you to join us as Atharva and Aditi begin their
-        journey together.
+      <!-- COUPLE AND PARENTS -->
+
+      <div class="couple-columns">
+
+        <div class="person-block">
+          
+
+          <h3 class="person-name"
+              data-en="Atharva Sharma"
+              data-hi="अथर्व शर्मा">
+            Atharva </br> Sharma
+          </h3>
+
+          <p class="person-detail"
+             data-en="Son of Rajesh Sharma & Manisha Sharma"
+             data-hi="श्री राजेश शर्मा एवं श्रीमती मनीषा शर्मा के सुपुत्र">
+            Son of Rajesh Sharma & Manisha Sharma
+          </p>
+        </div>
+
+        <div class="couple-divider">weds</div>
+
+        <div class="person-block">
+          
+
+          <h3 class="person-name"
+              data-en="Aditi Sharma"
+              data-hi="अदिति शर्मा">
+            Aditi </br> Sharma
+          </h3>
+
+          <p class="person-detail"
+             data-en="Daughter of Asheesh Sharma & Rajshree Sharma"
+             data-hi="श्री आशीष शर्मा एवं श्रीमती राजश्री शर्मा की सुपुत्री">
+            Daughter of Asheesh Sharma & Rajshree Sharma          
+		</p>
+        </div>
+
+      </div>
+
+
+      <p class="family-intro"
+         data-en="With the love, blessings and good wishes of our family"
+         data-hi="अपने परिवार के स्नेह, आशीर्वाद एवं शुभकामनाओं सहित">
+        With the love, blessings and good wishes of our family
       </p>
 
-      <p
-        data-en="Come celebrate the traditions, the laughter, the music and the moments that will become memories for a lifetime."
-        data-hi="आइए, परंपराओं, खुशियों, संगीत और उन खूबसूरत पलों का हिस्सा बनें जो जीवनभर की यादें बन जाएंगे।">
-        Come celebrate the traditions, the laughter, the music
-        and the moments that will become memories for a lifetime.
+      <!-- GROOM'S FAMILY NAMES -->
+
+      <div class="family-columns">
+
+        <div class="family-block">
+          <h3 class="family-heading"
+              data-en="Darshanabhilashi"
+              data-hi="दर्शनाभिलाषी">
+            Darshanabhilashi
+          </h3>
+
+          <p data-en="Saroj Sharma, Vinod Sharma"
+             data-hi="सरोज शर्मा, विनोद शर्मा">
+            Saroj Sharma, Vinod Sharma
+          </p>
+
+          <p data-en="Usha Dave, Prakash Dave"
+             data-hi="उषा दवे, प्रकाश दवे">
+            Usha Dave, Prakash Dave
+          </p>
+        </div>
+
+        <div class="family-block">
+          <h3 class="family-heading"
+              data-en="Swagatakarta"
+              data-hi="स्वागतकर्ता">
+            Swagatakarta
+          </h3>
+
+          <p data-en="Dr Monika Vyas, Dr Vivek Vyas"
+             data-hi="डॉ. मोनिका व्यास, डॉ. विवेक व्यास">
+            Dr Monika Vyas, Dr Vivek Vyas
+          </p>
+
+          <p data-en="Abhishek Sharma"
+             data-hi="अभिषेक शर्मा">
+            Abhishek Sharma
+          </p>
+
+          <p data-en="Purva Dave, Nirjhar Dave"
+             data-hi="पूर्वा दवे, निर्झर दवे">
+            Purva Dave, Nirjhar Dave
+          </p>
+        </div>
+
+        <div class="family-block">
+          <h3 class="family-heading"
+              data-en="Bal Manuhar"
+              data-hi="बाल मनुहार">
+            Bal Manuhar
+          </h3>
+
+          <p data-en="Vardan, Akshay, Kinshi, Kittu, Avyan"
+             data-hi="वरदान, अक्षय, किन्शी, किट्टू, आव्यान">
+            Vardan, Akshay, Kinshi, Kittu, Avyan
+          </p>
+        </div>
+
+      </div>
+
+
+      <p class="patrika-transition"
+         data-en="The following are the two days of festivities."
+         data-hi="आगे प्रस्तुत हैं दो दिनों के मांगलिक समारोह।">
+        The following are the two days of festivities.
       </p>
 
-      <div class="ornament">✧ ❧ ✧</div>
 
     </div>
   </div>
 </section>
 
-<!-- STORY -->
+<!-- DAY ONE — 14 FEBRUARY -->
 
-<section class="panel story" id="story">
-  <div class="panel-inner story-layout">
-
-    <img
-      class="story-image"
-      src="photos/hero/couple.jpg"
-      alt="Atharva and Aditi together">
-
-    <div class="story-copy">
-
-      <span class="eyebrow"
-            data-en="A tale of togetherness"
-            data-hi="साथ और प्रेम की एक कहानी">
-        A tale of togetherness
-      </span>
-
-      <h2
-        data-en="Made for this moment"
-        data-hi="इस खूबसूरत पल के लिए">
-        Made for this moment
-      </h2>
-
-      <p
-        data-en="Every journey has its own beautiful story. Ours has brought two families together and led us to a day we cannot wait to share with the people we love."
-        data-hi="हर सफ़र की अपनी एक खूबसूरत कहानी होती है। हमारी कहानी ने दो परिवारों को एक साथ जोड़ा है और हमें उस खास दिन तक पहुंचाया है जिसे हम अपने प्रियजनों के साथ मनाने के लिए उत्सुक हैं।">
-        Every journey has its own beautiful story. Ours has brought
-        two families together and led us to a day we cannot wait
-        to share with the people we love.
-      </p>
-
-      <p
-        data-en="We are looking forward to celebrating this special beginning with you. Your presence and blessings will make our wedding even more meaningful."
-        data-hi="हम आपके साथ इस नए अध्याय की शुरुआत का जश्न मनाने के लिए उत्सुक हैं। आपकी उपस्थिति और आशीर्वाद हमारे विवाह को और भी खास बनाएंगे।">
-        We are looking forward to celebrating this special beginning
-        with you. Your presence and blessings will make our wedding
-        even more meaningful.
-      </p>
-
-      <div class="ornament">✧ ❧ ✧</div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EVENTS -->
-
-<section class="panel events" id="events">
+<section class="panel events day-one" id="day-one">
   <div class="panel-inner">
 
     <div class="heading">
-
       <div class="ornament">✥</div>
 
       <span class="eyebrow"
-            data-en="The wedding festivities"
-            data-hi="विवाह के शुभ समारोह">
-        The wedding festivities
+            data-en="Day One · Haldi & Sangeet"
+            data-hi="प्रथम दिवस · हल्दी एवं संगीत">
+        Day One · Haldi & Sangeet
       </span>
 
-      <h2
-        data-en="Two Days of Celebration"
-        data-hi="दो दिनों का उत्सव">
-        Two Days of Celebration
+      <h2 data-en="A Day of Colour & Music"
+          data-hi="रंगों और संगीत का उत्सव">
+        A Day of Colour & Music
       </h2>
 
-      <p
-        data-en="Mark your calendars and join us for every moment of the festivities."
-        data-hi="अपनी तारीखें सुरक्षित रखें और हमारे साथ इन यादगार उत्सवों का हिस्सा बनें।">
-        Mark your calendars and join us for every moment
-        of the festivities.
+      <p data-en="Join us for a day filled with colour, laughter, music and celebration."
+         data-hi="रंग, उमंग, संगीत और खुशियों से भरे इस दिन में हमारे साथ शामिल हों।">
+        Join us for a day filled with colour, laughter, music and celebration.
       </p>
-
     </div>
 
     <div class="day-card">
-
       <div class="day-title"
            data-en="Sunday · 14 February 2027"
            data-hi="रविवार · 14 फरवरी 2027">
@@ -1360,18 +1426,45 @@ body.hindi nav a {
       </div>
 
       <div class="event-row">
-        <strong
-          data-en="Engagement & Sangeet"
-          data-hi="सगाई एवं संगीत">
+        <strong data-en="Engagement & Sangeet"
+                data-hi="सगाई एवं संगीत">
           Engagement & Sangeet
         </strong>
         <time data-en="7:00 PM" data-hi="शाम 7:00 बजे">7:00 PM</time>
       </div>
+    </div>
 
+    <div class="ornament">❧ ✧ ❧</div>
+
+  </div>
+</section>
+
+<!-- DAY TWO — 15 FEBRUARY -->
+
+<section class="panel events day-two" id="day-two">
+  <div class="panel-inner">
+
+    <div class="heading">
+      <div class="ornament">✥</div>
+
+      <span class="eyebrow"
+            data-en="Day Two · Wedding Celebrations"
+            data-hi="द्वितीय दिवस · विवाह समारोह">
+        Day Two · Wedding Celebrations
+      </span>
+
+      <h2 data-en="A Day of Sacred Vows"
+          data-hi="पवित्र बंधन का शुभ दिवस">
+        A Day of Sacred Vows
+      </h2>
+
+      <p data-en="Join us as we celebrate the wedding and the beginning of a beautiful new chapter."
+         data-hi="विवाह के पावन अवसर पर हमारे साथ जुड़ें और इस नए अध्याय के साक्षी बनें।">
+        Join us as we celebrate the wedding and the beginning of a beautiful new chapter.
+      </p>
     </div>
 
     <div class="day-card">
-
       <div class="day-title"
            data-en="Monday · 15 February 2027"
            data-hi="सोमवार · 15 फरवरी 2027">
@@ -1392,18 +1485,85 @@ body.hindi nav a {
         <strong data-en="Reception" data-hi="स्वागत समारोह">Reception</strong>
         <time data-en="7:00 PM" data-hi="शाम 7:00 बजे">7:00 PM</time>
       </div>
-
     </div>
+
+    <div class="ornament">❧ ✧ ❧</div>
+
   </div>
 </section>
 
-<!-- GALLERY CAROUSEL -->
+<!-- VENUE -->
+
+<section class="panel venue" id="venue">
+  <div class="panel-inner">
+
+    <div class="ornament">✥</div>
+
+    <span class="eyebrow"
+          data-en="Join us for the celebration"
+          data-hi="इस शुभ अवसर पर हमारे साथ जुड़ें">
+      Join us for the celebration
+    </span>
+
+    <h2 data-en="The Venue" data-hi="विवाह स्थल">
+      The Venue
+    </h2>
+
+    <div class="venue-details">
+      <h3 class="venue-name"
+          data-en="NIRVANA BANQUETS AND HOTEL"
+          data-hi="निर्वाणा बैंक्वेट्स एंड होटल">
+        NIRVANA BANQUETS AND HOTEL
+      </h3>
+
+      <p class="venue-address"
+         data-en="Khamgaon Road, Akola, Maharashtra 444302"
+         data-hi="खामगांव रोड, अकोला, महाराष्ट्र 444302">
+        Khamgaon Road, Akola, Maharashtra 444302
+      </p>
+
+      <p class="venue-code"
+         data-en="Google Plus Code: MXW7+8G Akola, Maharashtra"
+         data-hi="गूगल प्लस कोड: MXW7+8G अकोला, महाराष्ट्र">
+        Google Plus Code: MXW7+8G Akola, Maharashtra
+      </p>
+    </div>
+
+    <p data-en="We look forward to welcoming you. Find your way to the celebrations below."
+       data-hi="हमें आपका स्वागत करने की प्रतीक्षा रहेगी। समारोह स्थल तक पहुंचने के लिए नीचे नक्शा देखें।">
+      We look forward to welcoming you. Find your way to the celebrations below.
+    </p>
+
+    <iframe
+      class="map-frame"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.3558922416037!2d76.96124417528772!3d20.695767899132285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd731ab09314265%3A0x299bed5d2c142ac1!2sNIRVANA%20BANQUETS%20AND%20HOTEL!5e0!3m2!1sen!2sin!4v1797579098383!5m2!1sen!2sin"
+      width="100%"
+      height="380"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      title="Map to Nirvana Banquets and Hotel">
+    </iframe>
+
+    <a class="button"
+       href="https://maps.app.goo.gl/S6f1e8AbsNS7WyPE9"
+       target="_blank"
+       rel="noopener"
+       data-en="Get directions"
+       data-hi="रास्ता देखें">
+      Get directions
+    </a>
+
+  </div>
+</section>
+
+<!-- GALLERY — NOW AFTER VENUE -->
 
 <section class="panel gallery" id="gallery">
   <div class="panel-inner">
 
     <div class="heading">
-
       <div class="ornament">✧</div>
 
       <span class="eyebrow"
@@ -1416,12 +1576,10 @@ body.hindi nav a {
         Our Memories
       </h2>
 
-      <p
-        data-en="A few glimpses of the journey that brought us here."
-        data-hi="हमारे अब तक के खूबसूरत सफ़र की कुछ झलकियां।">
+      <p data-en="A few glimpses of the journey that brought us here."
+         data-hi="हमारे अब तक के खूबसूरत सफ़र की कुछ झलकियां।">
         A few glimpses of the journey that brought us here.
       </p>
-
     </div>
 
     <div class="carousel" id="photoCarousel">
@@ -1471,7 +1629,6 @@ body.hindi nav a {
               id="nextPhoto">›</button>
 
       <div class="carousel-footer">
-
         <div class="carousel-dots" id="carouselDots">
           <button class="carousel-dot active" type="button" aria-label="Show photograph 1"></button>
           <button class="carousel-dot" type="button" aria-label="Show photograph 2"></button>
@@ -1482,81 +1639,9 @@ body.hindi nav a {
         </div>
 
         <span class="carousel-count" id="carouselCount">01 / 06</span>
-
       </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- VENUE -->
-
-<section class="panel venue" id="venue">
-  <div class="panel-inner">
-
-    <div class="ornament">✥</div>
-
-    <span class="eyebrow"
-          data-en="Join us for the celebration"
-          data-hi="इस शुभ अवसर पर हमारे साथ जुड़ें">
-      Join us for the celebration
-    </span>
-
-    <h2 data-en="The Venue" data-hi="विवाह स्थल">
-      The Venue
-    </h2>
-
-    <div class="venue-details">
-
-      <h3 class="venue-name"
-          data-en="NIRVANA BANQUETS AND HOTEL"
-          data-hi="निर्वाणा बैंक्वेट्स एंड होटल">
-        NIRVANA BANQUETS AND HOTEL
-      </h3>
-
-      <p class="venue-address"
-         data-en="Khamgaon Road, Akola, Maharashtra 444302"
-         data-hi="खामगांव रोड, अकोला, महाराष्ट्र 444302">
-        Khamgaon Road, Akola, Maharashtra 444302
-      </p>
-
-      <p class="venue-code"
-         data-en="Google Plus Code: MXW7+8G Akola, Maharashtra"
-         data-hi="गूगल प्लस कोड: MXW7+8G अकोला, महाराष्ट्र">
-        Google Plus Code: MXW7+8G Akola, Maharashtra
-      </p>
 
     </div>
-
-    <p
-      data-en="We look forward to welcoming you. Find your way to the celebrations below."
-      data-hi="हमें आपका स्वागत करने की प्रतीक्षा रहेगी। समारोह स्थल तक पहुंचने के लिए नीचे नक्शा देखें।">
-      We look forward to welcoming you.
-      Find your way to the celebrations below.
-    </p>
-
-    <iframe
-      class="map-frame"
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.3558922416037!2d76.96124417528772!3d20.695767899132285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd731ab09314265%3A0x299bed5d2c142ac1!2sNIRVANA%20BANQUETS%20AND%20HOTEL!5e0!3m2!1sen!2sin!4v1797579098383!5m2!1sen!2sin"
-      width="100%"
-      height="380"
-      style="border:0;"
-      allowfullscreen
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      title="Map to Nirvana Banquets and Hotel">
-    </iframe>
-
-    <a
-      class="button"
-      href="https://maps.app.goo.gl/S6f1e8AbsNS7WyPE9"
-      target="_blank"
-      rel="noopener"
-      data-en="Get directions"
-      data-hi="रास्ता देखें">
-      Get directions
-    </a>
-
   </div>
 </section>
 
@@ -1573,15 +1658,13 @@ body.hindi nav a {
       Atharva & Aditi
     </div>
 
-    <p
-      data-en="14 & 15 February 2027"
-      data-hi="14 एवं 15 फरवरी 2027">
+    <p data-en="14 & 15 February 2027"
+       data-hi="14 एवं 15 फरवरी 2027">
       14 & 15 February 2027
     </p>
 
-    <p
-      data-en="With love and blessings"
-      data-hi="स्नेह और आशीर्वाद सहित">
+    <p data-en="With love and blessings"
+       data-hi="स्नेह और आशीर्वाद सहित">
       With love and blessings
     </p>
 
@@ -1591,9 +1674,7 @@ body.hindi nav a {
 </footer>
 
 <script>
-/* =========================================================
-   LANGUAGE SWITCHER
-========================================================= */
+/* LANGUAGE SWITCHER */
 
 const languageButtons = document.querySelectorAll("[data-lang]");
 
@@ -1607,7 +1688,6 @@ function setLanguage(language) {
     element.textContent = element.dataset[language];
   });
 
-  /* Update accessible labels on carousel controls */
   document.querySelectorAll("[data-en-label][data-hi-label]").forEach(element => {
     element.setAttribute(
       "aria-label",
@@ -1615,7 +1695,6 @@ function setLanguage(language) {
     );
   });
 
-  /* Update gallery dot labels */
   document.querySelectorAll(".carousel-dot").forEach((dot, index) => {
     dot.setAttribute(
       "aria-label",
@@ -1642,10 +1721,7 @@ languageButtons.forEach(button => {
   });
 });
 
-
-/* =========================================================
-   PHOTO CAROUSEL
-========================================================= */
+/* PHOTO CAROUSEL */
 
 const track = document.getElementById("carouselTrack");
 const slides = document.querySelectorAll(".carousel-slide");
@@ -1654,7 +1730,6 @@ const count = document.getElementById("carouselCount");
 
 let currentSlide = 0;
 let touchStartX = 0;
-let touchEndX = 0;
 
 function updateCarousel(index) {
   currentSlide = (index + slides.length) % slides.length;
@@ -1685,10 +1760,7 @@ dots.forEach((dot, index) => {
   });
 });
 
-
-/* =========================================================
-   TOUCH SWIPE SUPPORT
-========================================================= */
+/* TOUCH SWIPE */
 
 const carouselWindow = document.getElementById("carouselWindow");
 
@@ -1697,8 +1769,7 @@ carouselWindow.addEventListener("touchstart", event => {
 }, { passive: true });
 
 carouselWindow.addEventListener("touchend", event => {
-  touchEndX = event.changedTouches[0].screenX;
-
+  const touchEndX = event.changedTouches[0].screenX;
   const difference = touchStartX - touchEndX;
 
   if (Math.abs(difference) > 45) {
@@ -1708,10 +1779,7 @@ carouselWindow.addEventListener("touchend", event => {
   }
 }, { passive: true });
 
-
-/* =========================================================
-   KEYBOARD SUPPORT
-========================================================= */
+/* KEYBOARD SUPPORT */
 
 document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") {
@@ -1723,10 +1791,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-
-/* =========================================================
-   INITIAL STATE
-========================================================= */
+/* INITIAL STATE */
 
 setLanguage("en");
 updateCarousel(0);
