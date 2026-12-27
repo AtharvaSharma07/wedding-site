@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .honor:empty{display:none}
 .weds{width:3em;height:3em;border-radius:50%;border:3px double var(--gold);display:grid;place-items:center;font-family:var(--display);font-style:italic;color:var(--accent)}
 body.hindi .weds{font-style:normal}
-.family{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,4vw,48px);align-items:start}
+.family{display:grid;grid-template-columns: repeat(3, 1fr);gap:clamp(10px,4vw,48px);align-items:start}
 .family h3,.bal h3{font-size:var(--s);font-weight:600;padding-bottom:4px;border-bottom:1px solid var(--gold);margin-bottom:1svh}
 .family ul{list-style:none;font-size:clamp(11px,2.8vw,15px)}
 .family li{margin-bottom:.9svh}
@@ -141,7 +141,7 @@ body.hindi .weds{font-style:normal}
   </div>
 </header>
 
-<section class="page cream patrika" id="patrika">
+<section class="page maroon patrika" id="patrika">
   <div class="fit">
     <div>
       <p class="shri" lang="hi">॥ श्री गणेशाय नमः ॥</p>
@@ -167,6 +167,20 @@ body.hindi .weds{font-style:normal}
     <p class="small" data-hi="अपने परिवार के स्नेह, आशीर्वाद एवं शुभकामनाओं सहित">With the love, blessings and good wishes of our family</p>
 
     <div class="family">
+	  <div>
+        <h3 data-hi="विनीत">Vineet</h3>
+        <ul>
+          <li><span data-hi=" श्री राजेश शर्मा,">Mr. Rajesh Sharma,</span> <span data-hi=" श्रीमती मनीषा शर्मा">Mrs. Manisha Sharma</span></li>
+        </ul>
+      </div>
+	  <div>
+        <h3 data-hi="स्वागतकर्ता">Swagatakarta</h3>
+        <ul>
+          <li><span data-hi="डॉ. मोनिका व्यास,">Dr. Monika Vyas,</span> <span data-hi="डॉ. विवेक व्यास">Dr. Vivek Vyas</span></li>
+          <li data-hi="श्री अभिषेक शर्मा">Mr. Abhishek Sharma</li>
+          <li><span data-hi="श्रीमती पूर्वा दवे,">Mrs. Purva Dave,</span> <span data-hi="श्री निर्झर दवे">Mr. Nirjhar Dave</span></li>
+        </ul>
+      </div>
       <div>
         <h3 data-hi="दर्शनाभिलाषी">Darshanabhilashi</h3>
         <ul>
@@ -174,20 +188,31 @@ body.hindi .weds{font-style:normal}
           <li><span data-hi="श्रीमती उषा दवे,">Mrs. Usha Dave,</span> <span data-hi="श्री प्रकाश दवे">Mr. Prakash Dave</span></li>
         </ul>
       </div>
-      <div>
-        <h3 data-hi="स्वागतकर्ता">Swagatakarta</h3>
-        <ul>
-          <li><span data-hi="डॉ. मोनिका व्यास,">Dr Monika Vyas,</span> <span data-hi="डॉ. विवेक व्यास">Dr Vivek Vyas</span></li>
-          <li data-hi="श्री अभिषेक शर्मा">Mr. Abhishek Sharma</li>
-          <li><span data-hi="श्रीमती पूर्वा दवे,">Mrs. Purva Dave,</span> <span data-hi="श्री निर्झर दवे">Mr. Nirjhar Dave</span></li>
-        </ul>
-      </div>
+      
+	  
     </div>
 
     <div class="bal">
       <h3 data-hi="बाल मनुहार">Bal Manuhar</h3>
       <p><span data-hi="वरदान,">Vardan,</span> <span data-hi="अक्षय,">Akshay,</span> <span data-hi="किन्शी,">Kinshi,</span> <span data-hi="किट्टू,">Kittu,</span> <span data-hi="आव्यान">Avyan</span></p>
     </div>
+  </div>
+</section>
+
+<section class="page cream day" id="day-one">
+  <div class="fit">
+    <h2 data-hi="11 और 12 फ़रवरी 2027">11 and 12 February 2027</h2>
+    <p class="weekday" data-hi="गुरुवार और शुक्रवार">Thursday and Friday</p>
+    <div class="blurb">
+	  <h3 data-hi="शुभ मंगल संस्कारों का शुभारंभ">A Beginning of Auspicious Traditions</h3>
+	  <p data-hi="गणेश पूजन से लेकर माता पूजन और पारंपरिक मांगलिक रस्मों तक, आइए परिवार और प्रियजनों के साथ इन शुभ अवसरों का आनंद लें।">From Ganesh Poojan to Maata Poojan and cherished wedding traditions, join us as we celebrate these auspicious ceremonies with family, blessings and togetherness.</p>
+	</div>
+    <ul class="events">
+      <li><span data-hi="गणेश पूजन">Ganesh Poojan</span><time data-hi="11 फ़रवरी, शाम 4:30 बजे">11 February, 4:30 PM</time></li>
+      <li><span data-hi="माता पूजन">Maata Poojan</span><time data-hi="12 फ़रवरी, सुबह 9:00 बजे">12 February, 9:00 AM</time></li>
+      <li><span data-hi="मांडप गृह शांति (जनेऊ)">Mandap Grah Shanti (Janeu)</span><time data-hi="12 फ़रवरी, सुबह 11:00 बजे">12 February, 11:00 AM</time></li>
+      <li><span data-hi="चाक भात (मायरा)">Chaak Bhaat (Mamera)</span><time data-hi="12 फ़रवरी, शाम 4:00 बजे">12 February, 4:00 PM</time></li>
+    </ul>
   </div>
 </section>
 
