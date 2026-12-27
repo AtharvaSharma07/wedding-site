@@ -107,6 +107,9 @@ body.hindi .weds{font-style:normal}
 .closing h2{margin-bottom:3svh}
 
 @media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}.track{transition:none}}
+.prat h3{font-size:var(--s);border-bottom:1px solid var(--gold);padding-bottom:4px;margin-bottom:1svh}
+.prat div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start;font-size:clamp(10px,2.7vw,14px);line-height:1.5;text-wrap:balance}
+.prat a{color:inherit;text-decoration:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -146,7 +149,7 @@ body.hindi .weds{font-style:normal}
     <div>
       <p class="shri" lang="hi">॥ श्री गणेशाय नमः ॥</p>
       <p class="shloka" lang="hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-      <h2 data-hi="शुभ विवाह">Shubh Vivaah</h2>
+      <h4 data-hi="शुभ विवाह">Shubh Vivaah</h4>
       <p class="small" data-hi="परमपिता परमेश्वर एवं पूजनीय बड़ों के आशीर्वाद से">With the blessings of the Almighty and our elders</p>
     </div>
 
@@ -167,56 +170,66 @@ body.hindi .weds{font-style:normal}
     <p class="small" data-hi="अपने परिवार के स्नेह, आशीर्वाद एवं शुभकामनाओं सहित">With the love, blessings and good wishes of our family</p>
 
     <div class="family">
-	  <div>
+      <div>
         <h3 data-hi="विनीत">Vineet</h3>
         <ul>
-          <li><span data-hi=" श्री राजेश शर्मा,">Mr. Rajesh Sharma,</span> <span data-hi=" श्रीमती मनीषा शर्मा">Mrs. Manisha Sharma</span></li>
+          <li><span data-hi="सौ. कल्पना - ">Mrs. Kalpana - </span> <span data-hi="अरुण शर्मा">Mr. Arun Sharma</span></li>
+          <li><span data-hi="सौ. शिखा - ">Mrs. Shikha - </span> <span data-hi="अनुपम शर्मा">Mr. Anupam Sharma</span></li>
+          <li><span data-hi="सौ. राजश्री - ">Mrs. Rajshree - </span> <span data-hi="आशीष शर्मा">Mr. Asheesh Sharma</span></li>
         </ul>
       </div>
-	  <div>
-        <h3 data-hi="स्वागतकर्ता">Swagatakarta</h3>
+      <div>
+        <h3 data-hi="स्वागताकांक्षी">Swagatakankshi</h3>
         <ul>
-          <li><span data-hi="डॉ. मोनिका व्यास,">Dr. Monika Vyas,</span> <span data-hi="डॉ. विवेक व्यास">Dr. Vivek Vyas</span></li>
-          <li data-hi="श्री अभिषेक शर्मा">Mr. Abhishek Sharma</li>
-          <li><span data-hi="श्रीमती पूर्वा दवे,">Mrs. Purva Dave,</span> <span data-hi="श्री निर्झर दवे">Mr. Nirjhar Dave</span></li>
+          <li><span data-hi="सौ. श्वेता - ">Mrs. Shweta - </span> <span data-hi="डॉ. उत्कर्ष शर्मा">Dr. Utkarsh Sharma</span></li>
+          <li><span data-hi="सौ. डॉ. प्रोत्युषा - ">Dr. Protyusha - </span> <span data-hi="डॉ. उत्सव शर्मा">Dr. Utsav Sharma</span></li>
+          <li><span data-hi="सौ. प्रियांका - ">Mrs. Priyanka - </span> <span data-hi="उदित शर्मा">Mr. Udit Sharma</span></li>
+          <li data-hi="डॉ. दिव्यांश शर्मा">Dr. Divyansh</li>
         </ul>
       </div>
       <div>
         <h3 data-hi="दर्शनाभिलाषी">Darshanabhilashi</h3>
         <ul>
-          <li><span data-hi="श्रीमती सरोज शर्मा,">Mrs. Saroj Sharma,</span> <span data-hi="श्री विनोद शर्मा">Mr. Vinod Sharma</span></li>
-          <li><span data-hi="श्रीमती उषा दवे,">Mrs. Usha Dave,</span> <span data-hi="श्री प्रकाश दवे">Mr. Prakash Dave</span></li>
+          <li data-hi="श्रीमती शारदा वि. शर्मा">Mrs. Sharda V. Sharma</li>
+          <li><span data-hi="श्री अर्पित - ">Mr. Arpit - </span> <span data-hi="सौ. अर्पिता शर्मा">Mrs. Arpita Sharma</span></li>
+          <li><span data-hi="श्री आदित्य - ">Mr. Aditya - </span> <span data-hi="सौ. रिद्धी शर्मा">Mrs. Riddhi Sharma</span></li>
+          <li><span data-hi="श्री गिरीशजी - ">Mr. Girish - </span> <span data-hi="सौ. आकांक्षा शर्मा">Mrs. Akanksha Sharma</span></li>
         </ul>
       </div>
-      
-	  
     </div>
 
     <div class="bal">
       <h3 data-hi="बाल मनुहार">Bal Manuhar</h3>
-      <p><span data-hi="वरदान,">Vardan,</span> <span data-hi="अक्षय,">Akshay,</span> <span data-hi="किन्शी,">Kinshi,</span> <span data-hi="किट्टू,">Kittu,</span> <span data-hi="आव्यान">Avyan</span></p>
+      <p>
+		  <span data-hi="मायरा,">Mayera,</span>
+		  <span data-hi="वियोना,">Viyona,</span>
+		  <span data-hi="स्मयन,">Smayan,</span>
+		  <span data-hi="अरिका,">Arika,</span>
+		  <span data-hi="वियोम">Viyom</span>
+		</p>
     </div>
+
+    <div class="prat">
+	  <h3 data-hi="प्रतिष्ठान">Pratishthan</h3>
+	  <div>
+		<p>
+		  <span data-hi="अनुपम भोजनालय">Anupam Bhojnalaya</span><br>
+		  <a href="tel:+919822221627">98222 21627</a>
+		</p>
+		<p>
+		  <span data-hi="शर्मा डेंटल क्लिनिक">Sharma Dental Clinic</span><br>
+		  <a href="tel:+917507458524">75074 58524</a>
+		</p>
+		<p>
+		  <span data-hi="ज्ञानम् कोचिंग क्लासेस">Gyanam Coaching Classes</span><br>
+		  <a href="tel:+918668903877">86689 03877</a><br>
+		</p>
+	  </div>
+	</div>
   </div>
 </section>
 
 <section class="page cream day" id="day-one">
-  <div class="fit">
-    <h2 data-hi="11 और 12 फ़रवरी 2027">11 and 12 February 2027</h2>
-    <p class="weekday" data-hi="गुरुवार और शुक्रवार">Thursday and Friday</p>
-    <div class="blurb">
-	  <h3 data-hi="शुभ मंगल संस्कारों का शुभारंभ">A Beginning of Auspicious Traditions</h3>
-	  <p data-hi="गणेश पूजन से लेकर माता पूजन और पारंपरिक मांगलिक रस्मों तक, आइए परिवार और प्रियजनों के साथ इन शुभ अवसरों का आनंद लें।">From Ganesh Poojan to Maata Poojan and cherished wedding traditions, join us as we celebrate these auspicious ceremonies with family, blessings and togetherness.</p>
-	</div>
-    <ul class="events">
-      <li><span data-hi="गणेश पूजन">Ganesh Poojan</span><time data-hi="11 फ़रवरी, शाम 4:30 बजे">11 February, 4:30 PM</time></li>
-      <li><span data-hi="माता पूजन">Maata Poojan</span><time data-hi="12 फ़रवरी, सुबह 9:00 बजे">12 February, 9:00 AM</time></li>
-      <li><span data-hi="मांडप गृह शांति (जनेऊ)">Mandap Grah Shanti (Janeu)</span><time data-hi="12 फ़रवरी, सुबह 11:00 बजे">12 February, 11:00 AM</time></li>
-      <li><span data-hi="चाक भात (मायरा)">Chaak Bhaat (Mamera)</span><time data-hi="12 फ़रवरी, शाम 4:00 बजे">12 February, 4:00 PM</time></li>
-    </ul>
-  </div>
-</section>
-
-<section class="page maroon day" id="day-one">
   <div class="fit">
     <h2 data-hi="14 फ़रवरी 2027">14 February 2027</h2>
     <p class="weekday" data-hi="रविवार">Sunday</p>
@@ -231,7 +244,7 @@ body.hindi .weds{font-style:normal}
   </div>
 </section>
 
-<section class="page cream day" id="day-two">
+<section class="page maroon day" id="day-two">
   <div class="fit">
     <h2 data-hi="15 फ़रवरी 2027">15 February 2027</h2>
     <p class="weekday" data-hi="सोमवार">Monday</p>
@@ -247,7 +260,7 @@ body.hindi .weds{font-style:normal}
   </div>
 </section>
 
-<section class="page maroon venue" id="venue">
+<section class="page cream venue" id="venue">
   <div class="fit">
     <h2 data-hi="विवाह स्थल">The Venue</h2>
 	<div class="blurb">
@@ -260,7 +273,7 @@ body.hindi .weds{font-style:normal}
   </div>
 </section>
 
-<section class="page cream gallery" id="gallery">
+<section class="page maroon gallery" id="gallery">
   <div class="fit">
     <h2 data-hi="हमारी यादें">Our Memories</h2>
     <p class="small" data-hi="हमारे अब तक के ख़ूबसूरत सफ़र की कुछ झलकियाँ।">A few glimpses of the journey that brought us here.</p>
@@ -282,7 +295,7 @@ body.hindi .weds{font-style:normal}
   </div>
 </section>
 
-<footer class="page maroon closing">
+<footer class="page cream closing">
   <div class="fit">
     <h2 data-hi="अथर्व एवं अदिति">Atharva &amp; Aditi</h2>
     <p data-hi="14 एवं 15 फ़रवरी 2027">14 &amp; 15 February 2027</p>
