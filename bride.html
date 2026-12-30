@@ -181,6 +181,53 @@ body.hindi .weds{font-style:normal}
 
 /* Keep text clear of the bottom border */
 #day-zero,#day-one,#day-two,#venue{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+
+/* Patrika: slim toran and lotus border */
+#patrika{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#patrika .fit{position:relative;z-index:1}
+#patrika::before{
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 22'><path stroke='%23b99248' d='M0 3H32'/><circle cx='8' cy='6' r='5' fill='%23f29a1f'/><circle cx='8' cy='6' r='2' fill='%23c8640f'/><path fill='%234f7a3a' d='M24 3Q32 11 24 21Q16 11 24 3Z'/></svg>") center top / 32px 22px repeat-x,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'><path fill='%23e98a9b' d='M22 18Q9 17 8 8Q18 8 22 18ZM22 18Q35 17 36 8Q26 8 22 18Z'/><path fill='%23f6adb8' d='M22 18Q15 10 22 2Q29 10 22 18Z'/><path fill='none' stroke='%23b99248' d='M0 19Q11 16 22 19Q33 22 44 19'/></svg>") center bottom 2px / 44px 22px repeat-x;
+}
+
+@media(max-width:600px){
+  #patrika{padding-top:calc(82px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  #patrika::before{background-size:24px 16.5px,32px 16px}
+}
+
+/* Gallery and closing illustrations */
+#gallery .fit,.closing .fit{position:relative;z-index:1}
+
+/* Gallery: toran on top, lotus border below */
+#gallery{padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+#gallery::before{
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'><path stroke='%23b99248' stroke-width='2' d='M0 6H48'/><path fill='%234f7a3a' d='M36 6Q48 22 36 43Q24 22 36 6Z'/><path stroke='%23a9c27a' d='M36 6V36'/><circle cx='12' cy='9' r='8' fill='%23f29a1f'/><circle cx='12' cy='9' r='3' fill='%23c8640f'/><circle cx='12' cy='23' r='5' fill='%23ffb627'/></svg>") center top / 40px 37px repeat-x,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 50'><path fill='%234f7a3a' d='M4 40Q22 28 40 40Q22 50 4 40ZM50 40Q68 28 86 40Q68 50 50 40Z'/><path fill='%23d9677c' d='M45 42Q18 40 14 22Q36 22 45 42ZM45 42Q72 40 76 22Q54 22 45 42Z'/><path fill='%23e98a9b' d='M45 42Q24 30 29 11Q45 20 45 42ZM45 42Q66 30 61 11Q45 20 45 42Z'/><path fill='%23f6adb8' d='M45 42Q31 22 45 4Q59 22 45 42Z'/><path fill='none' stroke='%23b99248' stroke-width='1.5' d='M0 46Q22 41 45 46Q68 51 90 46'/></svg>") center bottom 4px / 90px 50px repeat-x;
+}
+
+/* Closing: toran on top, diyas below */
+.closing::before{
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'><path stroke='%23b99248' stroke-width='2' d='M0 6H48'/><path fill='%234f7a3a' d='M36 6Q48 22 36 43Q24 22 36 6Z'/><path stroke='%23a9c27a' d='M36 6V36'/><circle cx='12' cy='9' r='8' fill='%23f29a1f'/><circle cx='12' cy='9' r='3' fill='%23c8640f'/><circle cx='12' cy='23' r='5' fill='%23ffb627'/></svg>") center top / 40px 37px repeat-x,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><path fill='%23ffb627' d='M30 3Q40 17 30 24Q20 17 30 3Z'/><path fill='%23fff0b0' d='M30 12Q35 20 30 23Q25 20 30 12Z'/><path fill='%23c98b2e' d='M12 24H48Q44 38 30 38Q16 38 12 24Z'/><path stroke='%23a3202f' stroke-width='2' d='M18 30H42'/></svg>") center bottom 10px / 60px 40px repeat-x;
+}
+
+/* Closing: mandala around the names */
+.closing .fit{
+  --w:min(90vw,520px,62svh);
+  width:var(--w);
+  height:var(--w);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:0 14%;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><defs><g id='q' fill='%23f29a1f' stroke='%23e8cc8a'><path id='p' d='M150 4Q168 19 150 32Q132 19 150 4Z'/><use href='%23p' transform='rotate(15 150 150)'/><use href='%23p' transform='rotate(30 150 150)'/><use href='%23p' transform='rotate(45 150 150)'/><use href='%23p' transform='rotate(60 150 150)'/><use href='%23p' transform='rotate(75 150 150)'/></g></defs><use href='%23q'/><use href='%23q' transform='rotate(90 150 150)'/><use href='%23q' transform='rotate(180 150 150)'/><use href='%23q' transform='rotate(270 150 150)'/><g fill='none' stroke='%23d5ab57'><circle cx='150' cy='150' r='116' stroke-width='3'/><circle cx='150' cy='150' r='109'/></g><g fill='%23e98a9b'><path d='M150 244Q132 243 127 232Q143 232 150 244ZM150 244Q168 243 173 232Q157 232 150 244ZM150 244Q136 236 140 223Q150 230 150 244ZM150 244Q164 236 160 223Q150 230 150 244Z'/><path fill='%23f6adb8' d='M150 244Q141 231 150 218Q159 231 150 244Z'/></g></svg>") center / contain no-repeat;
+}
+.closing h2{font-size:calc(var(--w) * .075);margin-bottom:2svh}
+.closing p{font-size:var(--xs)}
 </style>
 </head>
 <body>
@@ -204,10 +251,10 @@ body.hindi .weds{font-style:normal}
 <header class="page hero">
   <img src="photos/hero/hero.jpg" alt="Atharva and Aditi">
   <div class="fit" style="padding-top:15%">
-    <p class="small" data-hi="अपने परिवारों के आशीर्वाद सहित">With the blessings of our families</p>
-    <h1 data-hi="अथर्व एवं अदिति">Atharva &amp; Aditi</h1>
-    <p class="small" data-hi="आपकी गरिमामयी उपस्थिति सादर आमंत्रित है">Request the pleasure of your company</p>
-    <p class="date" data-hi="14 एवं 15 फ़रवरी 2027">14 &amp; 15 February 2027</p>
+    <p class="small" data-hi="अपने परिवारों के आशीर्वाद से हम">With our families' blessings, we</p>
+<h1 data-hi="अथर्व एवं अदिति">Atharva &amp; Aditi</h1>
+<p class="small" data-hi="आपको अपने विवाह में सादर आमंत्रित करते हैं">invite you to share in our wedding</p>
+     <h3 class="date" data-hi="14 एवं 15 फ़रवरी 2027">14 &amp; 15 February 2027</h3>
     <h3 data-hi="निर्वाणा बैंक्वेट्स एंड होटल">Nirvana Banquets and Hotel</h3>
 
 	<p class="small" data-hi="खामगांव रोड, अकोला, महाराष्ट्र 444302">Khamgaon Road, Akola, Maharashtra 444302</p>
