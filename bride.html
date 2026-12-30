@@ -140,11 +140,14 @@ body.hindi .weds{font-style:normal}
 .venue iframe{display:block;width:100%;height:28svh;border:1px solid var(--gold);margin:2.5svh 0}
 
 /* Gallery */
-.window{overflow:hidden;border:1px solid var(--gold);margin:2.5svh 0;touch-action:pan-y}
-.track{display:flex;transition:transform .5s ease}
-.track img{flex:0 0 100%;width:100%;height:50svh;object-fit:contain;background:var(--cream)}
-.controls{display:flex;justify-content:center;align-items:center;gap:20px}
-.controls button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:#fff;font-size:1.2rem;cursor:pointer}
+.track{--w:min(70vw,33svh,380px);position:relative;display:flex;gap:14px;margin:2.5svh 0 1.5svh;padding:6px calc(50% - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 var(--w);width:var(--w);aspect-ratio:2/3;object-fit:cover;scroll-snap-align:center;padding:5px;border:1px solid var(--gold);border-radius:50% 50% 12px 12px/33% 33% 12px 12px;opacity:.45;transform:scale(.9);transition:opacity .4s,transform .4s;cursor:pointer}
+.track img.active{opacity:1;transform:none}
+.dots{display:flex;justify-content:center;gap:4px}
+.dots button{width:22px;height:22px;border:0;background:none;cursor:pointer}
+.dots button::before{content:"";display:block;width:8px;height:8px;margin:auto;border:1px solid var(--gold);transform:rotate(45deg)}
+.dots button.active::before{background:var(--light)}
 
 /* Closing */
 .closing h2{margin-bottom:3svh}
@@ -421,21 +424,15 @@ body.hindi .weds{font-style:normal}
   <div class="fit">
     <h2 data-hi="हमारी यादें">Our Memories</h2>
     <p class="small" data-hi="हमारे अब तक के ख़ूबसूरत सफ़र की कुछ झलकियाँ।">A few glimpses of the journey that brought us here.</p>
-    <div class="window" id="window">
-      <div class="track" id="track">
-        <img src="photos/us/photo-01.jpg" alt="Atharva and Aditi, photograph 1">
-        <img src="photos/us/photo-02.jpg" alt="Atharva and Aditi, photograph 2">
-        <img src="photos/us/photo-03.jpg" alt="Atharva and Aditi, photograph 3">
-        <img src="photos/us/photo-04.jpg" alt="Atharva and Aditi, photograph 4">
-        <img src="photos/us/photo-05.jpg" alt="Atharva and Aditi, photograph 5">
-        <img src="photos/us/photo-06.jpg" alt="Atharva and Aditi, photograph 6">
-      </div>
+    <div class="track" id="track">
+      <img src="photos/us/photo-01.jpg" alt="Atharva and Aditi, photograph 1">
+      <img src="photos/us/photo-02.jpg" alt="Atharva and Aditi, photograph 2">
+      <img src="photos/us/photo-03.jpg" alt="Atharva and Aditi, photograph 3">
+      <img src="photos/us/photo-04.jpg" alt="Atharva and Aditi, photograph 4">
+      <img src="photos/us/photo-05.jpg" alt="Atharva and Aditi, photograph 5">
+      <img src="photos/us/photo-06.jpg" alt="Atharva and Aditi, photograph 6">
     </div>
-    <div class="controls">
-      <button type="button" id="prev" aria-label="Previous photograph">‹</button>
-      <span id="count" aria-live="polite">1 / 6</span>
-      <button type="button" id="next" aria-label="Next photograph">›</button>
-    </div>
+    <div class="dots" id="dots"></div>
   </div>
 </section>
 
@@ -482,24 +479,42 @@ function setLanguage(lang) {
 langButtons.forEach(b => b.onclick = () => setLanguage(b.dataset.lang));
 setLanguage("hi");
 /* Photo carousel */
-const total = $("#track").children.length;
-let current = 0, startX = 0;
-function show(i) {
-  current = (i + total) % total;
-  $("#track").style.transform = `translateX(-${current * 100}%)`;
-  $("#count").textContent = `${current + 1} / ${total}`;
+const track = $("#track");
+const slides = [...track.children];
+let current = 0;
+
+function go(i) {
+  const slide = slides[(i + slides.length) % slides.length];
+  track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: "smooth" });
 }
-$("#prev").onclick = () => show(current - 1);
-$("#next").onclick = () => show(current + 1);
-$("#window").addEventListener("touchstart", e => startX = e.changedTouches[0].clientX, { passive: true });
-$("#window").addEventListener("touchend", e => {
-  const moved = startX - e.changedTouches[0].clientX;
-  if (Math.abs(moved) > 45) show(current + Math.sign(moved));
-}, { passive: true });
-document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") show(current + 1);
-  if (e.key === "ArrowLeft") show(current - 1);
+
+const dots = slides.map((slide, i) => {
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.setAttribute("aria-label", `Photo ${i + 1}`);
+  dot.onclick = slide.onclick = () => go(i);
+  $("#dots").append(dot);
+  return dot;
 });
+
+function mark(i) {
+  current = i;
+  slides.forEach((s, n) => s.classList.toggle("active", n === i));
+  dots.forEach((d, n) => d.classList.toggle("active", n === i));
+}
+
+track.addEventListener("scroll", () => {
+  const middle = track.scrollLeft + track.clientWidth / 2;
+  const distance = s => Math.abs(s.offsetLeft + s.clientWidth / 2 - middle);
+  mark(slides.indexOf(slides.reduce((a, b) => distance(b) < distance(a) ? b : a)));
+}, { passive: true });
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(current + 1);
+  if (e.key === "ArrowLeft") go(current - 1);
+});
+
+mark(0);
 
 addEventListener("resize", fitPages);
 addEventListener("load", fitPages);
