@@ -66,10 +66,53 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .patrika .fit{display:flex;flex-direction:column;gap:clamp(12px,2.8svh,28px)}
 .shri{font-family:var(--display);color:var(--head);font-size:var(--m);margin-bottom:.6svh}
 .shloka{font-family:var(--display);font-size:var(--xs);color:var(--head);margin-bottom:.8svh}
-.couple{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
-.couple h3{font-size:clamp(1.3rem,min(6vw,3.8svh),2.2rem);margin-bottom:.6svh}
-.couple h3 span{display:block;white-space:nowrap}
-.couple p{font-size:var(--xs);text-wrap:balance}
+.couple{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:8px;
+  align-items:start;
+}
+
+.couple > div:not(.weds){
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+.couple .honor{
+  display:block;
+  min-height:1.7em;
+  font-size:var(--xs);
+  color:var(--accent);
+}
+
+.couple .honor:empty{
+  visibility:hidden;
+}
+
+.couple h3{
+  font-size:clamp(1.3rem,min(6vw,3.8svh),2.2rem);
+  line-height:1.35;
+  min-height:2.7em;
+  margin-bottom:.6svh;
+}
+
+.couple h3 span{
+  display:block;
+  white-space:nowrap;
+}
+
+.couple p{
+  font-size:var(--xs);
+  text-wrap:balance;
+  margin:0;
+}
+
+.couple .weds{
+  align-self:start;
+  margin-top:calc(1.7em + 1.35em);
+}
 .honor{display:block;font-size:var(--xs);color:var(--accent)}
 .honor:empty{display:none}
 .weds{width:3em;height:3em;border-radius:50%;border:3px double var(--gold);display:grid;place-items:center;font-family:var(--display);font-style:italic;color:var(--accent)}
@@ -175,31 +218,56 @@ body.hindi .weds{font-style:normal}
 <section class="page maroon patrika" id="patrika">
   <div class="fit">
     <div>
-      <p class="shri" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-      <p class="shloka" lang="hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-      <h4 data-hi="शुभ विवाह">Shubh Vivaah</h4>
-      <p class="small" data-hi="परमपिता परमेश्वर एवं पूजनीय बड़ों के आशीर्वाद से">With the blessings of the Almighty and our elders</p>
+      <p class="shloka" lang="hi">
+        मंगलम् भगवान विष्णु । मंगलम् गरुड़ध्वजः॥<br>
+        मंगलम् पुण्डरीकाक्षः । मंगलाय तनो हरिः॥
+      </p>
+
+      <p class="small" data-hi="स्नेहिल स्वजन, परम पिता परमेश्वर बाबा महाकालेश्वर एवं कुलदेवी देवताओं की असीम कृपा से हमारे परिवार में शुभ प्रसंग आया है">
+        Dear Family & Friends, By the infinite grace of the Almighty, Baba Mahakaleshwar
+        and our revered family deities, an auspicious occasion
+        has arrived in our family.
+      </p>
     </div>
 
     <div class="couple">
       <div>
-        <span class="honor" data-hi="चि."></span>
-        <h3><span data-hi="अथर्व">Atharva</span><span data-hi="शर्मा">Sharma</span></h3>
-        <p data-hi="सुपुत्र श्री राजेश शर्मा एवं श्रीमती मनीषा शर्मा">Son of Mr. Rajesh Sharma &amp; Mrs. Manisha Sharma</p>
+        <span class="honor" data-hi="आयुष्मान"></span>
+        <h3>
+          <span data-hi="अथर्व">Atharva</span>
+          <span data-hi="शर्मा">Sharma</span>
+        </h3>
+        <p data-hi="सुपुत्र श्री राजेश शर्मा एवं श्रीमती मनीषा शर्मा, उज्जैन">
+          Beloved son of Mr. Rajesh Sharma &amp; Mrs. Manisha Sharma,
+          Ujjain
+        </p>
       </div>
+
       <div class="weds" data-hi="संग">weds</div>
+
       <div>
-        <span class="honor" data-hi="सौ.कां."></span>
-        <h3><span data-hi="अदिति">Aditi</span><span data-hi="शर्मा">Sharma</span></h3>
-        <p data-hi="सुपुत्री श्री आशीष शर्मा एवं श्रीमती राजश्री शर्मा">Daughter of Mr. Asheesh Sharma &amp; Mrs. Rajshree Sharma</p>
+        <span class="honor" data-hi="आयुष्मती"></span>
+        <h3>
+          <span data-hi="अदिति">Aditi</span>
+          <span data-hi="शर्मा">Sharma</span>
+        </h3>
+        <p data-hi="सुपुत्री श्री आशीष शर्मा एवं श्रीमती राजश्री शर्मा, अकोला">
+          Beloved daughter of Mr. Asheesh Sharma &amp;
+          Mrs. Rajshree Sharma, Akola
+        </p>
       </div>
     </div>
 
-    <p class="small" data-hi="अपने परिवार के स्नेह, आशीर्वाद एवं शुभकामनाओं सहित">With the love, blessings and good wishes of our family</p>
+    <p class="small"
+       data-hi="के मंगल परिणय की मधुर बेला पर आपकी उपस्थिति के आकांक्षी हैं। कृपावंत होकर अवश्य पधारें व युगल जोड़ी को अपने आशीर्वाद से अभिसिंचित करें।">
+      On the joyous occasion of their wedding, we earnestly
+      seek your gracious presence. Kindly join us and
+      shower the newlywed couple with your blessings.
+    </p>
 
     <div class="family">
       <div>
-        <h3 data-hi="विनीत">Vineet</h3>
+        <h3 data-hi="विनीत">Cordially</h3>
         <ul>
           <li><span data-hi="सौ. कल्पना - ">Mrs. Kalpana - </span> <span data-hi="अरुण शर्मा">Mr. Arun Sharma</span></li>
           <li><span data-hi="सौ. शिखा - ">Mrs. Shikha - </span> <span data-hi="अनुपम शर्मा">Mr. Anupam Sharma</span></li>
@@ -207,7 +275,7 @@ body.hindi .weds{font-style:normal}
         </ul>
       </div>
       <div>
-        <h3 data-hi="स्वागताकांक्षी">Swagatakankshi</h3>
+        <h3 data-hi="स्वागताकांक्षी">Hosts</h3>
         <ul>
           <li><span data-hi="सौ. श्वेता - ">Mrs. Shweta - </span> <span data-hi="डॉ. उत्कर्ष शर्मा">Dr. Utkarsh Sharma</span></li>
           <li><span data-hi="सौ. डॉ. प्रोत्युषा - ">Dr. Protyusha - </span> <span data-hi="डॉ. उत्सव शर्मा">Dr. Utsav Sharma</span></li>
@@ -216,7 +284,7 @@ body.hindi .weds{font-style:normal}
         </ul>
       </div>
       <div>
-        <h3 data-hi="दर्शनाभिलाषी">Darshanabhilashi</h3>
+        <h3 data-hi="दर्शनाभिलाषी">Well-wishers</h3>
         <ul>
           <li data-hi="श्रीमती शारदा वि. शर्मा">Mrs. Sharda V. Sharma</li>
           <li><span data-hi="श्री अर्पित - ">Mr. Arpit - </span> <span data-hi="सौ. अर्पिता शर्मा">Mrs. Arpita Sharma</span></li>
@@ -227,7 +295,7 @@ body.hindi .weds{font-style:normal}
     </div>
 
     <div class="bal">
-      <h3 data-hi="बाल मनुहार">Bal Manuhar</h3>
+      <h3 data-hi="विशेष मनुहार">Special Invitation</h3>
       <p>
 		  <span data-hi="मायरा,">Mayera,</span>
 		  <span data-hi="वियोना,">Viyona,</span>
